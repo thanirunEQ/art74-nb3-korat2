@@ -1251,8 +1251,14 @@
       document.getElementById('peopleContainer').innerHTML = html;
     }
 
-    /* ================= Individual & Bulk Certificate Generator (HTML5 Canvas + Sarabun) ================= */
+    /* ================= Individual & Bulk Certificate Generator (HTML5 Canvas + Sarabun + Thai Digits) ================= */
     let sarabunFontLoaded = false;
+
+    function toThaiDigits(str) {
+      if (str === null || str === undefined) return '';
+      const thaiNums = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+      return String(str).replace(/[0-9]/g, d => thaiNums[Number(d)]);
+    }
 
     async function ensureSarabunFontLoaded() {
       if (sarabunFontLoaded) return;
@@ -1285,31 +1291,29 @@
       // 1. Draw Background Template
       ctx.drawImage(bgImg, 0, 0, W, H);
 
-      // 2. Certificate Number (Top Right)
+      // 2. Certificate Number (Top Right - Thai Numerals)
       ctx.textAlign = 'right';
       ctx.font = '600 28px "Sarabun", sans-serif';
       ctx.fillStyle = '#1F1718';
-      ctx.fillText(`เลขที่ ${person.certNo}`, W - 260, 178);
+      ctx.fillText(toThaiDigits(`เลขที่ ${person.certNo}`), W - 260, 178);
 
       // 3. Recipient Full Name (Red-Brown Bold)
       drawFittedCenteredText(ctx, person.name, W / 2, 578, W - 460, 66, '700', '#8C1D18', 38);
 
       // 4. School Name
-      drawFittedCenteredText(ctx, person.school, W / 2, 650, W - 500, 44, '600', '#1F1718', 28);
+      drawFittedCenteredText(ctx, toThaiDigits(person.school), W / 2, 650, W - 500, 44, '600', '#1F1718', 28);
 
-      // 5. Award Text (Gold-Brown, 1 or 2 lines)
-      const awardLines = buildAwardLines(person);
+      // 5. Award Text (Gold-Brown, 1 or 2 lines - Thai Numerals) & 6. Activity Name (Balanced Vertical Spacing)
+      const awardLines = buildAwardLines(person).map(line => toThaiDigits(line));
+      const activityText = toThaiDigits(buildActivityLine(person));
       if (awardLines.length === 1) {
-        drawFittedCenteredText(ctx, awardLines[0], W / 2, 738, W - 440, 40, '700', '#9A6700', 26);
+        drawFittedCenteredText(ctx, awardLines[0], W / 2, 732, W - 440, 40, '700', '#9A6700', 26);
+        drawFittedCenteredText(ctx, activityText, W / 2, 814, W - 420, 38, '600', '#1F1718', 22);
       } else {
-        drawFittedCenteredText(ctx, awardLines[0], W / 2, 722, W - 400, 38, '700', '#9A6700', 24);
-        drawFittedCenteredText(ctx, awardLines[1], W / 2, 770, W - 400, 38, '700', '#9A6700', 24);
+        drawFittedCenteredText(ctx, awardLines[0], W / 2, 712, W - 400, 38, '700', '#9A6700', 24);
+        drawFittedCenteredText(ctx, awardLines[1], W / 2, 766, W - 400, 38, '700', '#9A6700', 24);
+        drawFittedCenteredText(ctx, activityText, W / 2, 838, W - 420, 38, '600', '#1F1718', 22);
       }
-
-      // 6. Activity Name with Level in Parentheses
-      const activityText = buildActivityLine(person);
-      const activityY = awardLines.length === 1 ? 818 : 836;
-      drawFittedCenteredText(ctx, activityText, W / 2, activityY, W - 420, 38, '600', '#1F1718', 22);
     }
 
     async function downloadSchoolBulk(format) {
@@ -1371,7 +1375,6 @@
             if (i > 0) pdf.addPage();
             pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
 
-            // Yield to UI thread so progress bar renders smoothly
             if (i % 3 === 0) await new Promise(r => setTimeout(r, 15));
           }
 
