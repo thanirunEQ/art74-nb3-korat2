@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประกาศผลการแข่งขันงานศิลปหัตถกรรมนักเรียน ครั้งที่ 74 — ศูนย์เครือข่ายฯ หนองบุญมาก 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-950: #360914;
+      --burgundy-900: #4A0E1C;
+      --burgundy-800: #6B1426;
+      --burgundy-700: #881B31;
+      --burgundy-100: #FCE8EC;
+      --burgundy-50: #FFF5F7;
+      --gold-600: #B45309;
+      --gold-500: #D97706;
+      --gold-400: #F59E0B;
+      --gold-300: #FCD34D;
+      --gold-100: #FEF3C7;
+      --gold-50: #FFFBEB;
+      --cream-bg: #FAF7F5;
+      --card-bg: #FFFFFF;
+      --text-main: #1F1718;
+      --text-muted: #64585A;
+      --border-color: #E8DFDC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-heading { font-family: 'Prompt', sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--burgundy-950) 0%, var(--burgundy-900) 55%, var(--burgundy-800) 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold-400);
+      padding: 2rem 1.25rem 2.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 10% 85%, rgba(252, 211, 77, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .org-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      color: var(--gold-300);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .live-controls { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #A7F3D0;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .btn-refresh {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-refresh:hover { background: var(--gold-500); border-color: var(--gold-400); color: #FFF; }
+    .hero h1 { font-size: clamp(1.45rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.3; margin-bottom: 0.4rem; }
+    .hero p.subtitle { color: #F3E8EA; font-size: 0.98rem; max-width: 760px; }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: -1.75rem auto 1.5rem;
+      padding: 0 1.25rem;
+      max-width: 1200px;
+      position: relative;
+      z-index: 2;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 16px rgba(74, 14, 28, 0.06);
+      border-top: 3px solid var(--burgundy-800);
+    }
+    .kpi-card.gold-accent { border-top-color: var(--gold-500); }
+    .kpi-label { font-size: 0.84rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.35rem; }
+    .kpi-value { font-family: 'Prompt', sans-serif; font-size: 1.85rem; font-weight: 700; color: var(--burgundy-900); line-height: 1.2; }
+    .kpi-card.gold-accent .kpi-value { color: var(--gold-600); }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* Main Content & Navigation Tabs */
+    .main-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: #EFE9E7;
+      padding: 0.4rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: max-content;
+      padding: 0.7rem 1.15rem;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--burgundy-900); }
+    .tab-btn.active {
+      background: var(--burgundy-900);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(74, 14, 28, 0.25);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Tables */
+    .panel-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(74, 14, 28, 0.04);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: #FFFDFC;
+    }
+    .panel-title { font-size: 1.15rem; font-weight: 600; color: var(--burgundy-900); }
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: var(--burgundy-900);
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 0.85rem 1rem;
+      white-space: nowrap;
+    }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; vertical-align: top; }
+    tr:hover td { background: var(--burgundy-50); }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-gold { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-silver { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    .badge-bronze { background: #FFEDD5; color: #9A3412; border: 1px solid #FED7AA; }
+    .badge-part { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }
+    .badge-rep { background: linear-gradient(135deg, var(--burgundy-800), var(--burgundy-900)); color: var(--gold-300); border: 1px solid var(--gold-500); }
+    .badge-pending { background: #FFFBEB; color: #B45309; border: 1px solid #FCD34D; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 0.75rem;
+      padding: 1.15rem 1.5rem;
+      background: #FCF9F8;
+      border-bottom: 1px solid var(--border-color);
+    }
+    @media (max-width: 768px) { .filter-bar { grid-template-columns: 1fr; } }
+    .input-control {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid #D6C9C5;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #FFF;
+      color: var(--text-main);
+    }
+    .input-control:focus { outline: none; border-color: var(--burgundy-700); box-shadow: 0 0 0 3px rgba(136, 27, 49, 0.12); }
+
+    /* Activity Cards Grid */
+    .activity-list { display: grid; gap: 0.9rem; padding: 1.25rem 1.5rem; }
+    .activity-item {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      background: #FFFFFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .activity-item:hover { border-color: var(--gold-500); box-shadow: 0 4px 14px rgba(74, 14, 28, 0.06); }
+    .act-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.4rem; }
+    .act-cat { font-size: 0.76rem; font-weight: 600; color: var(--burgundy-800); background: var(--burgundy-100); padding: 0.18rem 0.6rem; border-radius: 6px; }
+    .act-level { font-size: 0.76rem; font-weight: 600; color: var(--gold-600); background: var(--gold-50); border: 1px solid #FDE68A; padding: 0.16rem 0.55rem; border-radius: 6px; }
+    .act-title { font-family: 'Prompt', sans-serif; font-size: 1.02rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.75rem; }
+    .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem; }
+    .podium-box {
+      padding: 0.65rem 0.85rem;
+      border-radius: 9px;
+      background: #FAF7F5;
+      border-left: 3px solid #CBD5E1;
+      font-size: 0.86rem;
+    }
+    .podium-box.first { background: var(--gold-50); border-left-color: var(--gold-500); }
+    .podium-box.second { border-left-color: #94A3B8; }
+    .podium-box.third { border-left-color: #D97706; }
+    .podium-rank { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.2rem; display: flex; justify-content: space-between; }
+    .podium-box.first .podium-rank { color: var(--burgundy-800); }
+
+    /* Individual Person Cards */
+    .person-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; padding: 1.25rem 1.5rem; }
+    .person-card {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.1rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .person-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .person-name { font-family: 'Prompt', sans-serif; font-size: 1.02rem; font-weight: 600; color: var(--burgundy-950); }
+    .person-school { font-size: 0.84rem; color: var(--text-muted); }
+    .person-detail { font-size: 0.85rem; background: #FAF7F5; padding: 0.65rem 0.8rem; border-radius: 8px; }
+    .cert-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.78rem;
+    }
+    .cert-no { font-family: monospace; font-weight: 600; color: var(--burgundy-800); background: var(--burgundy-50); padding: 0.2rem 0.5rem; border-radius: 5px; }
+
+    /* Notice Banner */
+    .notice-box {
+      background: var(--gold-50);
+      border: 1px solid #FCD34D;
+      border-left: 4px solid var(--gold-500);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 1.5rem 0;
+      font-size: 0.86rem;
+      color: #78350F;
+    }
+
+    /* Loading & Error States */
+    .state-box { padding: 3rem 1.5rem; text-align: center; color: var(--text-muted); }
+    .spinner {
+      width: 36px; height: 36px; border: 3px solid var(--burgundy-100);
+      border-top-color: var(--burgundy-800); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 0.85rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .progress-bar-bg { width: 100%; height: 6px; background: #EFE9E7; border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--burgundy-800), var(--gold-500)); border-radius: 999px; }
+
+    footer { text-align: center; padding: 1.75rem 1rem; color: var(--text-muted); font-size: 0.82rem; border-top: 1px solid var(--border-color); background: #FFF; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="org-pill">🏆 งานศิลปหัตถกรรมนักเรียน ครั้งที่ 74 ปีการศึกษา 2569</div>
+        <div class="live-controls">
+          <span class="live-badge"><span class="live-dot"></span> เชื่อมต่อฐานข้อมูลสด</span>
+          <button class="btn-refresh" onclick="loadAllData()">↻ อัปเดตข้อมูล</button>
+        </div>
+      </div>
+      <h1>ระบบประกาศผลการแข่งขันและตรวจสอบสถานะเกียรติบัตร</h1>
+      <p class="subtitle">ศูนย์เครือข่ายพัฒนาคุณภาพการศึกษาหนองบุญมาก 3 • สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 2</p>
+      <p id="lastUpdated" style="font-size: 0.78rem; color: #FCD34D; margin-top: 0.5rem;">กำลังเชื่อมต่อฐานข้อมูล Google Sheets...</p>
+    </div>
+  </header>
+
+  <!-- KPI Summary -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">รายการแข่งขันทั้งหมด</div>
+      <div class="kpi-value num" id="kpiActivities">-</div>
+      <div class="kpi-sub">ครอบคลุมทุกกลุ่มสาระและกิจกรรม</div>
+    </div>
+    <div class="kpi-card gold-accent">
+      <div class="kpi-label">ตัวแทนศูนย์เครือข่ายฯ</div>
+      <div class="kpi-value num" id="kpiReps">-</div>
+      <div class="kpi-sub">ผ่านคัดเลือกเข้าสู่ระดับเขตพื้นที่ฯ</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">รางวัลเหรียญทองรวม</div>
+      <div class="kpi-value num" id="kpiGold">-</div>
+      <div class="kpi-sub">จากทั้ง 9 โรงเรียนในศูนย์เครือข่ายฯ</div>
+    </div>
+    <div class="kpi-card gold-accent">
+      <div class="kpi-label">สถานะเกียรติบัตร (731 ฉบับ)</div>
+      <div class="kpi-value" style="font-size: 1.15rem; padding-top: 0.35rem;">⏳ รอลายเซ็นประธานศูนย์ฯ</div>
+      <div class="kpi-sub">ออกเลขทะเบียนเกียรติบัตรเรียบร้อยแล้ว</div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('medals', this)">🏅 สรุปเหรียญรางวัลรายโรงเรียน</button>
+      <button class="tab-btn" onclick="switchTab('activities', this)">📋 ประกาศผลรายรายการ (94 รายการ)</button>
+      <button class="tab-btn" onclick="switchTab('people', this)">🔍 ตรวจสอบรายชื่อ & เกียรติบัตร</button>
+    </nav>
+
+    <!-- Tab 1: Medal Tally -->
+    <section id="tab-medals" class="tab-panel active">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">ตารางสรุปเหรียญรางวัลและตัวแทนระดับเขตพื้นที่การศึกษา</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">เรียงตามจำนวนตัวแทนศูนย์ฯ และเหรียญทอง จากชีต 5_สรุปเหรียญรางวัลรายโรงเรียน</p>
+          </div>
+        </div>
+        <div id="medalsContainer" class="table-responsive">
+          <div class="state-box"><div class="spinner"></div>กำลังโหลดข้อมูลสรุปเหรียญรางวัล...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Activity Results -->
+    <section id="tab-activities" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">ประกาศผลการแข่งขันแยกรายรายการ</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">แสดงคะแนน ระดับเหรียญ อันดับรางวัล และสถานะตัวแทนศูนย์เครือข่ายฯ</p>
+          </div>
+          <span id="actCountBadge" class="badge badge-gold">แสดง 0 รายการ</span>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="actSearch" class="input-control" placeholder="🔎 ค้นหาชื่อรายการแข่งขัน หรือชื่อโรงเรียน..." oninput="renderActivities()">
+          <select id="actCategoryFilter" class="input-control" onchange="renderActivities()">
+            <option value="">ทุกกลุ่มสาระ / กิจกรรม</option>
+          </select>
+          <select id="actLevelFilter" class="input-control" onchange="renderActivities()">
+            <option value="">ทุกระดับชั้น</option>
+          </select>
+        </div>
+        <div id="activitiesContainer" class="activity-list">
+          <div class="state-box"><div class="spinner"></div>กำลังโหลดผลการแข่งขันรายรายการ...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Individual Search & Certificate Status -->
+    <section id="tab-people" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">ตรวจสอบผลการแข่งขันและสถานะเกียรติบัตรรายบุคคล</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">ค้นหาจากชื่อ-สกุล นักเรียน ครูผู้ฝึกซ้อม หรือกรองตามโรงเรียนและบทบาท</p>
+          </div>
+          <span id="peopleCountBadge" class="badge badge-pending">รอค้นหาข้อมูล</span>
+        </div>
+        <div class="notice-box">
+          <strong>📢 แจ้งสถานะการจัดทำเกียรติบัตร:</strong> ขณะนี้ระบบได้ออกเลขที่ทะเบียนเกียรติบัตรและตรวจสอบความถูกต้องของรายชื่อเรียบร้อยแล้ว <strong>อยู่ระหว่างเสนอลงนามโดยประธานศูนย์เครือข่ายพัฒนาคุณภาพการศึกษาหนองบุญมาก 3</strong> (สามารถตรวจสอบเลขที่เกียรติบัตรและผลการแข่งขันล่วงหน้าได้ทันที)
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="personSearch" class="input-control" placeholder="🔎 พิมพ์ชื่อ หรือ นามสกุล เพื่อค้นหา..." oninput="renderPeople()">
+          <select id="personSchoolFilter" class="input-control" onchange="renderPeople()">
+            <option value="">ทุกโรงเรียนในศูนย์เครือข่ายฯ</option>
+          </select>
+          <select id="personRoleFilter" class="input-control" onchange="renderPeople()">
+            <option value="">ทุกบทบาท (นักเรียน + ครู)</option>
+            <option value="นักเรียน">เฉพาะนักเรียน</option>
+            <option value="ครู">เฉพาะครูผู้ฝึกซ้อม</option>
+          </select>
+        </div>
+        <div id="peopleContainer" class="person-grid">
+          <div class="state-box" style="grid-column: 1 / -1;"><div class="spinner"></div>กำลังโหลดฐานข้อมูลรายชื่อ...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ศูนย์เครือข่ายพัฒนาคุณภาพการศึกษาหนองบุญมาก 3 • สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 2<br>
+    ข้อมูลเชื่อมต่ออัตโนมัติจากฐานข้อมูลกลางงานศิลปหัตถกรรมนักเรียน ครั้งที่ 74
+  </footer>
+
+  <script>
+    const SHEET_ID = '1B3o5k6oZ9cpGO5zmC79_0v4BFIZM9mfCrQsxI_2lQyc';
+    let medalsData = [];
+    let activitiesData = [];
+    let peopleData = [];
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    // Fetch Google Sheet via JSONP (Google Visualization API) to avoid CORS issues on GitHub Pages
+    function fetchSheetJSONP(sheetName) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'gvizCb_' + Math.random().toString(36).substring(2, 10);
+        const script = document.createElement('script');
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('หมดเวลาการเชื่อมต่อกับ Google Sheets'));
+        }, 15000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = function(response) {
+          cleanup();
+          if (!response || response.status === 'error') {
+            reject(new Error('ไม่สามารถอ่านชีต ' + sheetName + ' ได้ (กรุณาตรวจสอบการแชร์ไฟล์เป็นสาธารณะแบบอ่านได้)'));
+            return;
+          }
+          resolve(response.table);
+        };
+
+        const encodedSheet = encodeURIComponent(sheetName);
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${callbackName}&sheet=${encodedSheet}`;
+        script.onerror = () => { cleanup(); reject(new Error('เกิดข้อผิดพลาดในการโหลดสคริปต์ข้อมูล')); };
+        document.body.appendChild(script);
+      });
+    }
+
+    function cellVal(row, idx) {
+      if (!row || !row.c || !row.c[idx]) return '';
+      const cell = row.c[idx];
+      return cell.f !== undefined && cell.f !== null ? String(cell.f).trim() : (cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : '');
+    }
+
+    function cellNum(row, idx) {
+      if (!row || !row.c || !row.c[idx] || row.c[idx].v === null) return 0;
+      const n = Number(row.c[idx].v);
+      return isNaN(n) ? 0 : n;
+    }
+
+    async function loadAllData() {
+      document.getElementById('lastUpdated').textContent = 'กำลังอัปเดตข้อมูลล่าสุด...';
+      try {
+        const [tMedals, tActivities, tCerts] = await Promise.all([
+          fetchSheetJSONP('5_สรุปเหรียญรางวัลรายโรงเรียน'),
+          fetchSheetJSONP('4_สรุปผลการแข่งขันรายรายการ'),
+          fetchSheetJSONP('2_ฐานข้อมูลพิมพ์เกียรติบัตร')
+        ]);
+
+        parseMedals(tMedals);
+        parseActivities(tActivities);
+        parsePeople(tCerts);
+
+        const now = new Date();
+        document.getElementById('lastUpdated').textContent =
+          `อัปเดตข้อมูลล่าสุดเมื่อ: ${now.toLocaleDateString('th-TH')} เวลา ${now.toLocaleTimeString('th-TH', {hour: '2-digit', minute: '2-digit'})} น.`;
+      } catch (err) {
+        console.error(err);
+        const errHtml = `<div class="state-box" style="color:#991B1B;">
+          <strong>⚠️ ไม่สามารถดึงข้อมูลจาก Google Sheets ได้</strong><br>
+          <span style="font-size:0.85rem;">${err.message}<br>กรุณาตั้งค่าแชร์ไฟล์ Google Sheets เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link) -> ผู้มีสิทธิ์อ่าน (Viewer)"</b></span>
+        </div>`;
+        document.getElementById('medalsContainer').innerHTML = errHtml;
+        document.getElementById('activitiesContainer').innerHTML = errHtml;
+        document.getElementById('peopleContainer').innerHTML = errHtml;
+      }
+    }
+
+    function parseMedals(table) {
+      medalsData = [];
+      let totalReps = 0, totalGold = 0;
+      table.rows.forEach(r => {
+        const school = cellVal(r, 1);
+        if (!school || school === 'โรงเรียน' || school.includes('รวม')) return;
+        const reps = cellNum(r, 2);
+        const gold = cellNum(r, 3);
+        const silver = cellNum(r, 4);
+        const bronze = cellNum(r, 5);
+        const part = cellNum(r, 6);
+        const total = cellNum(r, 7);
+        totalReps += reps;
+        totalGold += gold;
+        medalsData.push({ rank: cellVal(r, 0), school, reps, gold, silver, bronze, part, total });
+      });
+
+      document.getElementById('kpiReps').textContent = totalReps.toLocaleString('th-TH');
+      document.getElementById('kpiGold').textContent = totalGold.toLocaleString('th-TH');
+      renderMedals();
+    }
+
+    function renderMedals() {
+      const maxTotal = Math.max(...medalsData.map(m => m.total), 1);
+      let html = `<table>
+        <thead>
+          <tr>
+            <th class="text-center" style="width:65px;">อันดับ</th>
+            <th>โรงเรียน</th>
+            <th class="text-center">ตัวแทนศูนย์ฯ</th>
+            <th class="text-center">🥇 ทอง</th>
+            <th class="text-center">🥈 เงิน</th>
+            <th class="text-center">🥉 ทองแดง</th>
+            <th class="text-center">เข้าร่วม</th>
+            <th class="text-center">รวมส่งแข่งขัน</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+      medalsData.forEach((m, i) => {
+        const pct = Math.round((m.total / maxTotal) * 100);
+        html += `<tr>
+          <td class="text-center num"><strong>${m.rank || (i + 1)}</strong></td>
+          <td>
+            <div style="font-weight:600; color:var(--burgundy-950);">${m.school}</div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          </td>
+          <td class="text-center num"><span class="badge badge-rep">${m.reps} รายการ</span></td>
+          <td class="text-center num"><span class="badge badge-gold">${m.gold}</span></td>
+          <td class="text-center num"><span class="badge badge-silver">${m.silver}</span></td>
+          <td class="text-center num"><span class="badge badge-bronze">${m.bronze}</span></td>
+          <td class="text-center num"><span class="badge badge-part">${m.part}</span></td>
+          <td class="text-center num"><strong>${m.total}</strong></td>
+        </tr>`;
+      });
+      html += `</tbody></table>`;
+      document.getElementById('medalsContainer').innerHTML = html;
+    }
+
+    function parseActivities(table) {
+      activitiesData = [];
+      const cats = new Set();
+      const levels = new Set();
+
+      table.rows.forEach(r => {
+        const name = cellVal(r, 2);
+        if (!name || name === 'ชื่อรายการแข่งขัน') return;
+        const cat = cellVal(r, 1);
+        const level = cellVal(r, 3);
+        if (cat) cats.add(cat);
+        if (level) levels.add(level);
+        activitiesData.push({
+          no: cellVal(r, 0),
+          category: cat,
+          name: name,
+          level: level,
+          first: cellVal(r, 4),
+          second: cellVal(r, 5),
+          third: cellVal(r, 6),
+          others: cellVal(r, 7)
+        });
+      });
+
+      document.getElementById('kpiActivities').textContent = activitiesData.length.toLocaleString('th-TH');
+
+      const catSel = document.getElementById('actCategoryFilter');
+      catSel.innerHTML = '<option value="">ทุกกลุ่มสาระ / กิจกรรม</option>';
+      [...cats].forEach(c => catSel.innerHTML += `<option value="${c}">${c}</option>`);
+
+      const lvlSel = document.getElementById('actLevelFilter');
+      lvlSel.innerHTML = '<option value="">ทุกระดับชั้น</option>';
+      [...levels].forEach(l => lvlSel.innerHTML += `<option value="${l}">${l}</option>`);
+
+      renderActivities();
+    }
+
+    function formatResultText(txt) {
+      if (!txt || txt === '-') return '<span style="color:#9CA3AF;">- ไม่มีผู้ได้รับรางวัล -</span>';
+      return txt
+        .replace(/เหรียญทองแดง/g, '<span class="badge badge-bronze">🥉 เหรียญทองแดง</span>')
+        .replace(/เหรียญทอง/g, '<span class="badge badge-gold">🥇 เหรียญทอง</span>')
+        .replace(/เหรียญเงิน/g, '<span class="badge badge-silver">🥈 เหรียญเงิน</span>');
+    }
+
+    function renderActivities() {
+      const q = document.getElementById('actSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('actCategoryFilter').value;
+      const lvl = document.getElementById('actLevelFilter').value;
+
+      const filtered = activitiesData.filter(a => {
+        if (cat && a.category !== cat) return false;
+        if (lvl && a.level !== lvl) return false;
+        if (q) {
+          const hay = `${a.name} ${a.category} ${a.first} ${a.second} ${a.third} ${a.others}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('actCountBadge').textContent = `แสดง ${filtered.length} รายการ`;
+
+      if (filtered.length === 0) {
+        document.getElementById('activitiesContainer').innerHTML = '<div class="state-box">ไม่พบรายการแข่งขันที่ตรงกับเงื่อนไขการค้นหา</div>';
+        return;
+      }
+
+      let html = '';
+      filtered.forEach(a => {
+        html += `<article class="activity-item">
+          <div class="act-meta">
+            <span class="num" style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">#${a.no}</span>
+            <span class="act-cat">${a.category}</span>
+            <span class="act-level">${a.level}</span>
+          </div>
+          <h3 class="act-title">${a.name}</h3>
+          <div class="podium-grid">
+            <div class="podium-box first">
+              <div class="podium-rank"><span>🏆 ชนะเลิศ</span><span class="badge badge-rep" style="font-size:0.7rem; padding:0.1rem 0.45rem;">ตัวแทนศูนย์ฯ</span></div>
+              <div>${formatResultText(a.first)}</div>
+            </div>
+            <div class="podium-box second">
+              <div class="podium-rank"><span>รองชนะเลิศอันดับ 1</span></div>
+              <div>${formatResultText(a.second)}</div>
+            </div>
+            <div class="podium-box third">
+              <div class="podium-rank"><span>รองชนะเลิศอันดับ 2</span></div>
+              <div>${formatResultText(a.third)}</div>
+            </div>
+          </div>
+          ${a.others && a.others !== '-' ? `<div style="margin-top:0.65rem; font-size:0.82rem; color:var(--text-muted);"><strong>โรงเรียนที่เข้าร่วมอื่นๆ:</strong> ${formatResultText(a.others)}</div>` : ''}
+        </article>`;
+      });
+      document.getElementById('activitiesContainer').innerHTML = html;
+    }
+
+    function parsePeople(table) {
+      peopleData = [];
+      const schools = new Set();
+
+      // Detect column indices dynamically from header row (row containing 'เลขที่เกียรติบัตร')
+      let headerIdx = -1;
+      let colMap = { certNo: 0, role: 2, name: 3, school: 4, category: 6, activity: 7, level: 8, type: 10, score: 11, medal: 12, rank: 13, status: 14 };
+
+      for (let i = 0; i < Math.min(10, table.rows.length); i++) {
+        const rowVals = table.rows[i].c ? table.rows[i].c.map(c => c ? String(c.v || '').trim() : '') : [];
+        if (rowVals.some(v => v.includes('เลขที่เกียรติบัตร'))) {
+          headerIdx = i;
+          rowVals.forEach((h, idx) => {
+            if (h.includes('เลขที่เกียรติบัตร')) colMap.certNo = idx;
+            else if (h === 'บทบาท' || h.includes('ประเภทบุคคล')) colMap.role = idx;
+            else if (h.includes('ปรับคำนำหน้าแล้ว')) colMap.name = idx;
+            else if (h.includes('ชื่อ-สกุล') && colMap.name === 3) colMap.name = idx;
+            else if (h === 'โรงเรียน' || h.includes('สถานศึกษา')) colMap.school = idx;
+            else if (h.includes('กลุ่มสาระ')) colMap.category = idx;
+            else if (h.includes('รายการแข่งขัน')) colMap.activity = idx;
+            else if (h.includes('ระดับชั้น')) colMap.level = idx;
+            else if (h.includes('รูปแบบ') || h.includes('การแข่งขัน')) colMap.type = idx;
+            else if (h === 'คะแนน') colMap.score = idx;
+            else if (h.includes('ระดับเหรียญ') || h === 'เหรียญ') colMap.medal = idx;
+            else if (h.includes('อันดับ')) colMap.rank = idx;
+            else if (h.includes('ตัวแทน') || h.includes('สถานะ')) colMap.status = idx;
+          });
+          break;
+        }
+      }
+
+      table.rows.forEach((r, idx) => {
+        if (idx <= headerIdx) return;
+        const certNo = cellVal(r, colMap.certNo);
+        const name = cellVal(r, colMap.name);
+        if (!name || !certNo.includes('ศห.')) return;
+        const school = cellVal(r, colMap.school);
+        if (school) schools.add(school);
+
+        peopleData.push({
+          certNo,
+          role: cellVal(r, colMap.role),
+          name,
+          school,
+          category: cellVal(r, colMap.category),
+          activity: cellVal(r, colMap.activity),
+          level: cellVal(r, colMap.level),
+          compType: cellVal(r, colMap.type),
+          score: cellVal(r, colMap.score),
+          medal: cellVal(r, colMap.medal),
+          rank: cellVal(r, colMap.rank),
+          status: cellVal(r, colMap.status)
+        });
+      });
+
+      const schSel = document.getElementById('personSchoolFilter');
+      schSel.innerHTML = '<option value="">ทุกโรงเรียนในศูนย์เครือข่ายฯ</option>';
+      [...schools].sort().forEach(s => schSel.innerHTML += `<option value="${s}">${s}</option>`);
+
+      renderPeople();
+    }
+
+    function medalBadge(medal) {
+      if (!medal) return '';
+      if (medal.includes('ทองแดง')) return `<span class="badge badge-bronze">🥉 ${medal}</span>`;
+      if (medal.includes('ทอง')) return `<span class="badge badge-gold">🥇 ${medal}</span>`;
+      if (medal.includes('เงิน')) return `<span class="badge badge-silver">🥈 ${medal}</span>`;
+      return `<span class="badge badge-part">${medal}</span>`;
+    }
+
+    function renderPeople() {
+      const q = document.getElementById('personSearch').value.trim().toLowerCase();
+      const sch = document.getElementById('personSchoolFilter').value;
+      const role = document.getElementById('personRoleFilter').value;
+
+      const filtered = peopleData.filter(p => {
+        if (sch && p.school !== sch) return false;
+        if (role && !p.role.includes(role)) return false;
+        if (q) {
+          const hay = `${p.name} ${p.school} ${p.activity} ${p.certNo}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const limit = (!q && !sch && !role) ? 30 : 100;
+      const shown = filtered.slice(0, limit);
+      document.getElementById('peopleCountBadge').textContent =
+        filtered.length > limit ? `แสดง ${limit} จาก ${filtered.length} รายการ (พิมพ์ค้นหาเพื่อเจาะจง)` : `พบ ${filtered.length} รายการ`;
+
+      if (shown.length === 0) {
+        document.getElementById('peopleContainer').innerHTML = '<div class="state-box" style="grid-column:1/-1;">ไม่พบรายชื่อที่ตรงกับการค้นหา</div>';
+        return;
+      }
+
+      let html = '';
+      shown.forEach(p => {
+        const isRep = p.status && p.status.includes('ตัวแทน');
+        html += `<div class="person-card">
+          <div>
+            <div class="person-top">
+              <div>
+                <div class="person-name">${p.name}</div>
+                <div class="person-school">${p.school} • <strong>${p.role}</strong></div>
+              </div>
+              ${isRep ? `<span class="badge badge-rep">⭐ ตัวแทนศูนย์ฯ</span>` : ''}
+            </div>
+            <div class="person-detail" style="margin-top:0.65rem;">
+              <div style="font-weight:600; color:var(--burgundy-900); margin-bottom:0.35rem;">${p.activity} (${p.level})</div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+                <span class="num" style="font-weight:600;">คะแนน: ${p.score || '-'}</span>
+                ${medalBadge(p.medal)}
+                ${p.rank ? `<span class="badge badge-part">อันดับ: ${p.rank}</span>` : ''}
+                ${p.compType ? `<span style="font-size:0.76rem; color:var(--text-muted);">(${p.compType})</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-no">${p.certNo}</span>
+            <span class="badge badge-pending">⏳ รอลายเซ็นประธานศูนย์ฯ</span>
+          </div>
+        </div>`;
+      });
+      document.getElementById('peopleContainer').innerHTML = html;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', loadAllData);
+  </script>
+</body>
+</html>
