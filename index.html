@@ -110,7 +110,7 @@
     .hero h1 { font-size: clamp(1.38rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.3; margin-bottom: 0.4rem; }
     .hero p.subtitle { color: #F3E8EA; font-size: 0.96rem; max-width: 760px; }
 
-    /* KPI Summary Cards (Point 2: Compact 2-column grid on mobile) */
+    /* KPI Summary Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -136,7 +136,7 @@
     .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
     .kpi-cert-status { font-size: 1.12rem; padding-top: 0.35rem; }
 
-    /* Main Content & Navigation Tabs (Point 1: Visible stacked/grid tabs on mobile) */
+    /* Main Content & Navigation Tabs */
     .main-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 2.5rem; }
     .nav-tabs {
       display: grid;
@@ -216,9 +216,31 @@
     .text-center { text-align: center; }
     .text-right { text-align: right; }
 
-    /* Point 3: Prevent narrow squishing of school name column */
     .col-school { min-width: 185px; }
     .school-name-text { font-weight: 600; color: var(--burgundy-950); line-height: 1.35; }
+
+    /* Poster Action Button */
+    .btn-poster {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: #FFFFFF;
+      border: none;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-poster:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.35);
+    }
 
     /* Badges */
     .badge {
@@ -327,6 +349,110 @@
       color: #78350F;
     }
 
+    /* Poster Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 5, 10, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border: 1px solid var(--gold-400);
+    }
+    .modal-header {
+      padding: 0.9rem 1.25rem;
+      background: var(--burgundy-900);
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-title { font-family: 'Prompt', sans-serif; font-size: 0.98rem; font-weight: 600; }
+    .modal-close {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #FFF;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 1rem;
+      overflow-y: auto;
+      background: #F3EFEA;
+      text-align: center;
+    }
+    .poster-preview-img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(54, 9, 20, 0.22);
+      display: block;
+      margin: 0 auto;
+    }
+    .modal-options {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem 0;
+      background: #FFF;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+    .modal-options label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+    .modal-footer {
+      padding: 0.85rem 1.25rem;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 0.65rem;
+      justify-content: flex-end;
+    }
+    .btn-download-img {
+      flex: 1;
+      background: linear-gradient(135deg, var(--burgundy-800), var(--burgundy-950));
+      color: var(--gold-300);
+      border: 1px solid var(--gold-500);
+      padding: 0.68rem 1rem;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .btn-cancel {
+      background: #F3F4F6;
+      color: #374151;
+      border: 1px solid #D1D5DB;
+      padding: 0.68rem 1rem;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
     /* Loading & Error States */
     .state-box { padding: 3rem 1.5rem; text-align: center; color: var(--text-muted); }
     .spinner {
@@ -339,7 +465,6 @@
     .progress-bar-bg { width: 100%; height: 6px; background: #EFE9E7; border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
     .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--burgundy-800), var(--gold-500)); border-radius: 999px; }
 
-    /* Point 5: Extra bottom padding for mobile browser floating URL bar */
     footer {
       text-align: center;
       padding: 1.75rem 1.25rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
@@ -365,8 +490,6 @@
       .kpi-sub { font-size: 0.7rem; line-height: 1.3; }
 
       .main-wrap { padding: 0 1rem 2rem; }
-
-      /* Stack tabs vertically on mobile so all 3 options are clearly visible */
       .nav-tabs {
         grid-template-columns: 1fr;
         gap: 0.35rem;
@@ -447,11 +570,10 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">ตารางสรุปเหรียญรางวัลและตัวแทนระดับเขตพื้นที่การศึกษา</h2>
-            <!-- Point 4: Clean user-facing description without internal sheet names -->
-            <p style="font-size: 0.84rem; color: var(--text-muted);">เรียงลำดับตามจำนวนตัวแทนศูนย์เครือข่ายฯ และรางวัลเหรียญทองของทั้ง 9 โรงเรียน</p>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">เรียงลำดับตามจำนวนตัวแทนศูนย์เครือข่ายฯ และรางวัลเหรียญทองของทั้ง 9 โรงเรียน (กดปุ่มสร้างภาพสรุปผลด้านขวาเพื่อนำไปแชร์ได้)</p>
           </div>
         </div>
-        <div class="scroll-hint">← เลื่อนตารางซ้าย-ขวาเพื่อดูจำนวนเหรียญทั้งหมด →</div>
+        <div class="scroll-hint">← เลื่อนตารางซ้าย-ขวาเพื่อดูเหรียญและปุ่มสร้างภาพสรุปผล →</div>
         <div id="medalsContainer" class="table-responsive">
           <div class="state-box"><div class="spinner"></div>กำลังโหลดข้อมูลสรุปเหรียญรางวัล...</div>
         </div>
@@ -514,6 +636,33 @@
     </section>
   </main>
 
+  <!-- Poster Preview Modal -->
+  <div id="posterModal" class="modal-backdrop" onclick="if(event.target===this) closePosterModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title" id="modalSchoolTitle">ภาพสรุปเหรียญรางวัล</span>
+        <button class="modal-close" onclick="closePosterModal()">✕</button>
+      </div>
+      <div class="modal-options">
+        <label>
+          <input type="checkbox" id="optShowRepList" checked onchange="regenerateCurrentPoster()">
+          แสดงรายชื่อรายการที่ได้เป็นตัวแทนศูนย์ฯ ในภาพ
+        </label>
+      </div>
+      <div class="modal-body">
+        <img id="posterPreviewImg" class="poster-preview-img" alt="ตัวอย่างภาพสรุปผลเหรียญรางวัล" />
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem;">แตะค้างที่รูปภาพเพื่อบันทึกลงมือถือ หรือกดปุ่มดาวน์โหลดด้านล่าง</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closePosterModal()">ปิด</button>
+        <button class="btn-download-img" onclick="downloadPosterPNG()">📥 ดาวน์โหลดรูปภาพ (.PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden High-Res Canvas -->
+  <canvas id="posterCanvas" style="display:none;"></canvas>
+
   <footer>
     ศูนย์เครือข่ายพัฒนาคุณภาพการศึกษาหนองบุญมาก 3 • สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 2<br>
     ข้อมูลเชื่อมต่ออัตโนมัติจากฐานข้อมูลกลางงานศิลปหัตถกรรมนักเรียน ครั้งที่ 74
@@ -524,6 +673,8 @@
     let medalsData = [];
     let activitiesData = [];
     let peopleData = [];
+    let currentPosterIndex = -1;
+    let currentPosterDataUrl = '';
 
     function switchTab(tabName, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -638,6 +789,7 @@
             <th class="text-center">🥉 ทองแดง</th>
             <th class="text-center">เข้าร่วม</th>
             <th class="text-center">รวมส่งแข่งขัน</th>
+            <th class="text-center">แชร์ผลงาน</th>
           </tr>
         </thead>
         <tbody>`;
@@ -656,6 +808,9 @@
           <td class="text-center num"><span class="badge badge-bronze">${m.bronze}</span></td>
           <td class="text-center num"><span class="badge badge-part">${m.part}</span></td>
           <td class="text-center num"><strong>${m.total}</strong></td>
+          <td class="text-center">
+            <button class="btn-poster" onclick="openSchoolPoster(${i})">🖼️ สร้างภาพสรุปผล</button>
+          </td>
         </tr>`;
       });
       html += `</tbody></table>`;
@@ -883,6 +1038,236 @@
         </div>`;
       });
       document.getElementById('peopleContainer').innerHTML = html;
+    }
+
+    /* ================= Poster Generator (HTML5 Canvas) ================= */
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const words = text.split('');
+      let lines = [];
+      let current = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = current + words[i];
+        if (ctx.measureText(test).width > maxWidth && current !== '') {
+          lines.push(current);
+          current = words[i];
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    async function openSchoolPoster(index) {
+      currentPosterIndex = index;
+      const schoolObj = medalsData[index];
+      if (!schoolObj) return;
+      document.getElementById('modalSchoolTitle').textContent = `ภาพสรุปผล: ${schoolObj.school}`;
+      document.getElementById('posterModal').classList.add('open');
+      await regenerateCurrentPoster();
+    }
+
+    function closePosterModal() {
+      document.getElementById('posterModal').classList.remove('open');
+    }
+
+    async function regenerateCurrentPoster() {
+      if (currentPosterIndex < 0) return;
+      const m = medalsData[currentPosterIndex];
+      const showRepList = document.getElementById('optShowRepList').checked;
+
+      // Ensure web fonts are loaded before drawing to canvas
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      // Find all winning/representative activities for this school
+      const repActivities = activitiesData.filter(a => a.first && a.first.includes(m.school));
+
+      const W = 1080;
+      const baseH = 1140;
+      const listSectionH = (showRepList && repActivities.length > 0) ? (130 + repActivities.length * 54) : 0;
+      const H = Math.max(1220, baseH + listSectionH);
+
+      const canvas = document.getElementById('posterCanvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Background
+      ctx.fillStyle = '#FAF7F5';
+      ctx.fillRect(0, 0, W, H);
+
+      // Decorative subtle border frame
+      ctx.strokeStyle = '#E5D5CE';
+      ctx.lineWidth = 4;
+      roundRect(ctx, 24, 24, W - 48, H - 48, 28);
+      ctx.stroke();
+
+      // 2. Top Burgundy & Gold Header Banner
+      const grad = ctx.createLinearGradient(0, 0, W, 430);
+      grad.addColorStop(0, '#360914');
+      grad.addColorStop(0.6, '#4A0E1C');
+      grad.addColorStop(1, '#6B1426');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, 420);
+
+      // Gold accent bar under header
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(0, 420, W, 10);
+
+      // Subtle gold circles
+      ctx.fillStyle = 'rgba(252, 211, 77, 0.07)';
+      ctx.beginPath(); ctx.arc(960, 80, 210, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(120, 360, 160, 0, Math.PI * 2); ctx.fill();
+
+      // Header Texts
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FCD34D';
+      ctx.font = '600 28px "Prompt", sans-serif';
+      ctx.fillText('🏆 สรุปผลการแข่งขันงานศิลปหัตถกรรมนักเรียน ครั้งที่ 74', W / 2, 88);
+
+      ctx.fillStyle = '#F3E8EA';
+      ctx.font = '400 24px "IBM Plex Sans Thai", sans-serif';
+      ctx.fillText('ปีการศึกษา 2569 • ศูนย์เครือข่ายพัฒนาคุณภาพการศึกษาหนองบุญมาก 3', W / 2, 134);
+      ctx.fillText('สำนักงานเขตพื้นที่การศึกษาประถมศึกษานครราชสีมา เขต 2', W / 2, 170);
+
+      // School Name Box inside Header
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+      roundRect(ctx, 80, 208, W - 160, 155, 22);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(252, 211, 77, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = '500 22px "Prompt", sans-serif';
+      ctx.fillText('ผลการแข่งขันของ', W / 2, 252);
+
+      ctx.fillStyle = '#FFFFFF';
+      let schoolFontSize = m.school.length > 24 ? 44 : 52;
+      ctx.font = `700 ${schoolFontSize}px "Prompt", sans-serif`;
+      ctx.fillText(m.school, W / 2, 322);
+
+      // 3. Highlight Card: District Representative Count
+      const repCardY = 470;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 70, repCardY, W - 140, 215, 24);
+      ctx.fill();
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#6B1426';
+      ctx.font = '600 30px "Prompt", sans-serif';
+      ctx.fillText('⭐ ได้รับคัดเลือกเป็นตัวแทนศูนย์เครือข่ายฯ', W / 2, repCardY + 58);
+
+      ctx.fillStyle = '#B45309';
+      ctx.font = '700 84px "Prompt", sans-serif';
+      ctx.fillText(`${m.reps} รายการ`, W / 2, repCardY + 148);
+
+      ctx.fillStyle = '#64585A';
+      ctx.font = '400 23px "IBM Plex Sans Thai", sans-serif';
+      ctx.fillText('เข้าร่วมการแข่งขันระดับเขตพื้นที่การศึกษา (สพป.นครราชสีมา เขต 2)', W / 2, repCardY + 190);
+
+      // 4. Medal Grid (Gold, Silver, Bronze)
+      const medalY = 720;
+      const boxW = (W - 140 - 40) / 3;
+      const medals = [
+        { label: '🥇 เหรียญทอง', count: m.gold, bg: '#FEF3C7', border: '#F59E0B', text: '#92400E' },
+        { label: '🥈 เหรียญเงิน', count: m.silver, bg: '#F1F5F9', border: '#94A3B8', text: '#334155' },
+        { label: '🥉 เหรียญทองแดง', count: m.bronze, bg: '#FFEDD5', border: '#EA580C', text: '#9A3412' }
+      ];
+
+      medals.forEach((item, idx) => {
+        const bx = 70 + idx * (boxW + 20);
+        ctx.fillStyle = item.bg;
+        roundRect(ctx, bx, medalY, boxW, 195, 20);
+        ctx.fill();
+        ctx.strokeStyle = item.border;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = item.text;
+        ctx.font = '600 26px "Prompt", sans-serif';
+        ctx.fillText(item.label, bx + boxW / 2, medalY + 55);
+
+        ctx.font = '700 72px "Prompt", sans-serif';
+        ctx.fillText(String(item.count), bx + boxW / 2, medalY + 138);
+
+        ctx.font = '500 22px "IBM Plex Sans Thai", sans-serif';
+        ctx.fillText('รายการ', bx + boxW / 2, medalY + 174);
+      });
+
+      // 5. Summary Row (Participation & Total)
+      const sumY = 945;
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 70, sumY, W - 140, 95, 18);
+      ctx.fill();
+      ctx.strokeStyle = '#E8DFDC';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#1F1718';
+      ctx.font = '600 26px "Prompt", sans-serif';
+      ctx.fillText(`ระดับเข้าร่วม: ${m.part} รายการ   |   รวมส่งเข้าแข่งขันทั้งหมด: ${m.total} รายการ`, W / 2, sumY + 57);
+
+      // 6. Optional List of Representative Activities
+      if (showRepList && repActivities.length > 0) {
+        const listY = 1075;
+        const listBoxH = 85 + repActivities.length * 54;
+        ctx.fillStyle = '#FFFDFC';
+        roundRect(ctx, 70, listY, W - 140, listBoxH, 20);
+        ctx.fill();
+        ctx.strokeStyle = '#E8DFDC';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#4A0E1C';
+        ctx.font = '700 26px "Prompt", sans-serif';
+        ctx.fillText('📋 รายการที่ได้เป็นตัวแทนศูนย์เครือข่ายฯ:', 105, listY + 50);
+
+        ctx.font = '400 23px "IBM Plex Sans Thai", sans-serif';
+        ctx.fillStyle = '#1F1718';
+        repActivities.forEach((act, idx) => {
+          const itemY = listY + 98 + idx * 54;
+          let label = `${idx + 1}. ${act.name} (${act.level})`;
+          if (label.length > 56) label = label.substring(0, 55) + '...';
+          ctx.fillText(label, 105, itemY);
+        });
+      }
+
+      // 7. Footer Signature Line
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64585A';
+      ctx.font = '400 21px "IBM Plex Sans Thai", sans-serif';
+      const nowStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+      ctx.fillText(`ข้อมูล ณ วันที่ ${nowStr} • ระบบประกาศผลศูนย์เครือข่ายฯ หนองบุญมาก 3`, W / 2, H - 52);
+
+      currentPosterDataUrl = canvas.toDataURL('image/png');
+      document.getElementById('posterPreviewImg').src = currentPosterDataUrl;
+    }
+
+    function downloadPosterPNG() {
+      if (!currentPosterDataUrl || currentPosterIndex < 0) return;
+      const m = medalsData[currentPosterIndex];
+      const link = document.createElement('a');
+      link.download = `สรุปเหรียญรางวัล_${m.school}_ศิลปหัตถกรรม74.png`;
+      link.href = currentPosterDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     window.addEventListener('DOMContentLoaded', loadAllData);
