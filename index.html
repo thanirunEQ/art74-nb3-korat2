@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
       --burgundy-950: #360914;
@@ -362,6 +363,87 @@
     }
     .cert-no { font-family: monospace; font-weight: 600; color: var(--burgundy-800); background: var(--burgundy-50); padding: 0.24rem 0.55rem; border-radius: 5px; }
 
+    /* Bulk School Download Bar */
+    .bulk-school-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.5rem;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-bottom: 1px solid #FDE68A;
+    }
+    .bulk-school-info {
+      font-size: 0.88rem;
+      color: #78350F;
+      font-weight: 500;
+    }
+    .bulk-school-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    .btn-bulk-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--burgundy-800), var(--burgundy-950));
+      color: var(--gold-300);
+      border: 1px solid var(--gold-500);
+      padding: 0.52rem 1rem;
+      border-radius: 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(74, 14, 28, 0.22);
+      transition: all 0.2s;
+    }
+    .btn-bulk-pdf:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(74, 14, 28, 0.32);
+    }
+    .btn-bulk-zip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: #FFFFFF;
+      border: none;
+      padding: 0.54rem 1rem;
+      border-radius: 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.22);
+      transition: all 0.2s;
+    }
+    .btn-bulk-zip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.32);
+    }
+    .btn-bulk-pdf:disabled, .btn-bulk-zip:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .bulk-progress-wrap {
+      width: 100%;
+      display: none;
+      margin-top: 0.25rem;
+    }
+    .bulk-progress-text {
+      font-size: 0.8rem;
+      color: var(--burgundy-900);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
     /* Notice Banner */
     .notice-box {
       background: #ECFDF5;
@@ -686,6 +768,28 @@
             <option value="นักเรียน">เฉพาะนักเรียน</option>
             <option value="ครู">เฉพาะครูผู้ฝึกซ้อม</option>
           </select>
+        </div>
+        <div id="bulkSchoolBar" class="bulk-school-bar" style="display:none;">
+          <div class="bulk-school-info" id="bulkSchoolInfo">
+            🏫 เลือกโรงเรียนด้านบนเพื่อดาวน์โหลดเกียรติบัตรยกโรงเรียน
+          </div>
+          <div class="bulk-school-actions">
+            <button type="button" id="btnBulkSchoolPDF" class="btn-bulk-pdf" onclick="downloadSchoolBulk('pdf')">
+              📄 โหลดทั้งโรงเรียน (PDF รวมเล่ม)
+            </button>
+            <button type="button" id="btnBulkSchoolZIP" class="btn-bulk-zip" onclick="downloadSchoolBulk('zip')">
+              🗂️ โหลดทั้งโรงเรียน (ไฟล์ภาพ ZIP)
+            </button>
+          </div>
+          <div id="bulkProgressWrap" class="bulk-progress-wrap">
+            <div class="bulk-progress-text">
+              <span id="bulkProgressLabel">กำลังสร้างเกียรติบัตร...</span>
+              <span id="bulkProgressPct">0%</span>
+            </div>
+            <div class="progress-bar-bg" style="height:8px; background:#FDE68A;">
+              <div id="bulkProgressFill" class="progress-bar-fill" style="width:0%; transition:width 0.15s;"></div>
+            </div>
+          </div>
         </div>
         <div id="peopleContainer" class="person-grid">
           <div class="state-box" style="grid-column: 1 / -1;"><div class="spinner"></div>กำลังโหลดฐานข้อมูลรายชื่อ...</div>
@@ -1093,6 +1197,17 @@
         return true;
       });
 
+      const bulkBar = document.getElementById('bulkSchoolBar');
+      const bulkInfo = document.getElementById('bulkSchoolInfo');
+      if (sch) {
+        const schoolAllCount = peopleData.filter(p => p.school === sch).length;
+        const roleLabel = role ? ` (กรองเฉพาะ: ${role})` : ' (นักเรียน + ครูผู้ฝึกซ้อมทั้งหมด)';
+        bulkBar.style.display = 'flex';
+        bulkInfo.innerHTML = `🏫 <strong>${sch}</strong> — พร้อมดาวน์โหลด <strong>${currentFilteredPeople.length}</strong> ฉบับ${roleLabel} <span style="font-size:0.78rem; color:#92400E;">(รวมทั้งโรงเรียน ${schoolAllCount} ฉบับ)</span>`;
+      } else {
+        bulkBar.style.display = 'none';
+      }
+
       const limit = (!q && !sch && !role) ? 30 : 100;
       const shown = currentFilteredPeople.slice(0, limit);
       document.getElementById('peopleCountBadge').textContent =
@@ -1136,7 +1251,177 @@
       document.getElementById('peopleContainer').innerHTML = html;
     }
 
-    /* ================= Individual Certificate Generator (HTML5 Canvas + Sarabun) ================= */
+    /* ================= Individual & Bulk Certificate Generator (HTML5 Canvas + Sarabun) ================= */
+    let sarabunFontLoaded = false;
+
+    async function ensureSarabunFontLoaded() {
+      if (sarabunFontLoaded) return;
+      if (document.fonts && document.fonts.load) {
+        try {
+          await Promise.all([
+            document.fonts.load('400 32px "Sarabun"'),
+            document.fonts.load('600 38px "Sarabun"'),
+            document.fonts.load('700 66px "Sarabun"')
+          ]);
+        } catch (e) {
+          console.warn('Font preload warning:', e);
+        }
+      }
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      sarabunFontLoaded = true;
+    }
+
+    async function renderPersonCertToCanvas(canvas, person, bgImg) {
+      await ensureSarabunFontLoaded();
+
+      const W = 2000;
+      const H = 1414;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Draw Background Template
+      ctx.drawImage(bgImg, 0, 0, W, H);
+
+      // 2. Certificate Number (Top Right)
+      ctx.textAlign = 'right';
+      ctx.font = '600 28px "Sarabun", sans-serif';
+      ctx.fillStyle = '#1F1718';
+      ctx.fillText(`เลขที่ ${person.certNo}`, W - 260, 178);
+
+      // 3. Recipient Full Name (Red-Brown Bold)
+      drawFittedCenteredText(ctx, person.name, W / 2, 578, W - 460, 66, '700', '#8C1D18', 38);
+
+      // 4. School Name
+      drawFittedCenteredText(ctx, person.school, W / 2, 650, W - 500, 44, '600', '#1F1718', 28);
+
+      // 5. Award Text (Gold-Brown, 1 or 2 lines)
+      const awardLines = buildAwardLines(person);
+      if (awardLines.length === 1) {
+        drawFittedCenteredText(ctx, awardLines[0], W / 2, 738, W - 440, 40, '700', '#9A6700', 26);
+      } else {
+        drawFittedCenteredText(ctx, awardLines[0], W / 2, 722, W - 400, 38, '700', '#9A6700', 24);
+        drawFittedCenteredText(ctx, awardLines[1], W / 2, 770, W - 400, 38, '700', '#9A6700', 24);
+      }
+
+      // 6. Activity Name with Level in Parentheses
+      const activityText = buildActivityLine(person);
+      const activityY = awardLines.length === 1 ? 818 : 836;
+      drawFittedCenteredText(ctx, activityText, W / 2, activityY, W - 420, 38, '600', '#1F1718', 22);
+    }
+
+    async function downloadSchoolBulk(format) {
+      const sch = document.getElementById('personSchoolFilter').value;
+      const role = document.getElementById('personRoleFilter').value;
+      if (!sch) {
+        alert('กรุณาเลือกโรงเรียนจากช่อง "ทุกโรงเรียนในศูนย์เครือข่ายฯ" ก่อนครับ');
+        return;
+      }
+
+      const list = peopleData.filter(p => {
+        if (p.school !== sch) return false;
+        if (role && !p.role.includes(role)) return false;
+        return true;
+      });
+
+      if (list.length === 0) {
+        alert('ไม่พบข้อมูลเกียรติบัตรของโรงเรียนที่เลือก');
+        return;
+      }
+
+      const btnPdf = document.getElementById('btnBulkSchoolPDF');
+      const btnZip = document.getElementById('btnBulkSchoolZIP');
+      const progWrap = document.getElementById('bulkProgressWrap');
+      const progLabel = document.getElementById('bulkProgressLabel');
+      const progPct = document.getElementById('bulkProgressPct');
+      const progFill = document.getElementById('bulkProgressFill');
+
+      btnPdf.disabled = true;
+      btnZip.disabled = true;
+      progWrap.style.display = 'block';
+      progFill.style.width = '0%';
+      progPct.textContent = '0%';
+
+      try {
+        await ensureSarabunFontLoaded();
+        const bgImg = await loadCertBgImage();
+        const canvas = document.getElementById('certCanvas');
+        const roleSuffix = role ? `_${role}` : '';
+
+        if (format === 'pdf') {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'mm',
+            format: 'a4',
+            compress: true
+          });
+
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            const pct = Math.round(((i + 1) / list.length) * 100);
+            progLabel.textContent = `กำลังสร้างไฟล์ PDF: ฉบับที่ ${i + 1} / ${list.length} (${p.name})`;
+            progPct.textContent = `${pct}%`;
+            progFill.style.width = `${pct}%`;
+
+            await renderPersonCertToCanvas(canvas, p, bgImg);
+            const imgData = canvas.toDataURL('image/jpeg', 0.92);
+            if (i > 0) pdf.addPage();
+            pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+
+            // Yield to UI thread so progress bar renders smoothly
+            if (i % 3 === 0) await new Promise(r => setTimeout(r, 15));
+          }
+
+          progLabel.textContent = 'กำลังบันทึกไฟล์ PDF รวมเล่ม...';
+          pdf.save(`เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.pdf`);
+        } else {
+          if (typeof JSZip === 'undefined') {
+            throw new Error('ไม่สามารถโหลดไลบรารีสร้างไฟล์ ZIP ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต');
+          }
+          const zip = new JSZip();
+          const folder = zip.folder(`เกียรติบัตร_${sch}${roleSuffix}`);
+
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            const pct = Math.round(((i + 1) / list.length) * 100);
+            progLabel.textContent = `กำลังสร้างรูปภาพ: ฉบับที่ ${i + 1} / ${list.length} (${p.name})`;
+            progPct.textContent = `${pct}%`;
+            progFill.style.width = `${pct}%`;
+
+            await renderPersonCertToCanvas(canvas, p, bgImg);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            const safeNo = p.certNo.replace(/[\/:*?"<>|]/g, '-');
+            const safeName = p.name.replace(/[\/:*?"<>|]/g, '-');
+            folder.file(`${safeNo}_${safeName}.png`, blob);
+
+            if (i % 3 === 0) await new Promise(r => setTimeout(r, 15));
+          }
+
+          progLabel.textContent = 'กำลังบีบอัดไฟล์ ZIP...';
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(zipBlob);
+          link.download = `เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.zip`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+        }
+
+        progLabel.textContent = `✅ ดาวน์โหลดเกียรติบัตร ${sch} ครบ ${list.length} ฉบับเรียบร้อยแล้ว`;
+      } catch (err) {
+        alert('เกิดข้อผิดพลาด: ' + err.message);
+      } finally {
+        btnPdf.disabled = false;
+        btnZip.disabled = false;
+        setTimeout(() => {
+          progWrap.style.display = 'none';
+        }, 4000);
+      }
+    }
     function loadCertBgImage() {
       return new Promise((resolve, reject) => {
         if (cachedBgImage) {
@@ -1215,47 +1500,9 @@
       document.getElementById('certModal').classList.add('open');
 
       try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
         const bgImg = await loadCertBgImage();
-
-        // High-res A4 Landscape canvas (2000 x 1414 px)
-        const W = 2000;
-        const H = 1414;
         const canvas = document.getElementById('certCanvas');
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
-
-        // 1. Draw Background Template
-        ctx.drawImage(bgImg, 0, 0, W, H);
-
-        // 2. Certificate Number (Top Right)
-        ctx.textAlign = 'right';
-        ctx.font = '600 28px "Sarabun", sans-serif';
-        ctx.fillStyle = '#1F1718';
-        ctx.fillText(`เลขที่ ${person.certNo}`, W - 260, 178);
-
-        // 3. Recipient Full Name (Red-Brown Bold)
-        drawFittedCenteredText(ctx, person.name, W / 2, 578, W - 460, 66, '700', '#8C1D18', 38);
-
-        // 4. School Name
-        drawFittedCenteredText(ctx, person.school, W / 2, 650, W - 500, 44, '600', '#1F1718', 28);
-
-        // 5. Award Text (Gold-Brown, 1 or 2 lines)
-        const awardLines = buildAwardLines(person);
-        if (awardLines.length === 1) {
-          drawFittedCenteredText(ctx, awardLines[0], W / 2, 738, W - 440, 40, '700', '#9A6700', 26);
-        } else {
-          drawFittedCenteredText(ctx, awardLines[0], W / 2, 722, W - 400, 38, '700', '#9A6700', 24);
-          drawFittedCenteredText(ctx, awardLines[1], W / 2, 770, W - 400, 38, '700', '#9A6700', 24);
-        }
-
-        // 6. Activity Name with Level in Parentheses
-        const activityText = buildActivityLine(person);
-        const activityY = awardLines.length === 1 ? 818 : 836;
-        drawFittedCenteredText(ctx, activityText, W / 2, activityY, W - 420, 38, '600', '#1F1718', 22);
+        await renderPersonCertToCanvas(canvas, person, bgImg);
 
         currentCertDataUrl = canvas.toDataURL('image/png');
         const previewEl = document.getElementById('certPreviewImg');
@@ -1536,7 +1783,10 @@
       document.body.removeChild(link);
     }
 
-    window.addEventListener('DOMContentLoaded', loadAllData);
+    window.addEventListener('DOMContentLoaded', () => {
+      ensureSarabunFontLoaded();
+      loadAllData();
+    });
   </script>
 </body>
 </html>
