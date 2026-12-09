@@ -1096,7 +1096,32 @@
 
       const W = 1080;
       const baseH = 1140;
-      const listSectionH = (showRepList && repActivities.length > 0) ? (130 + repActivities.length * 54) : 0;
+      const maxTextW = W - 210; // 105px left + 105px right padding
+
+      // Pre-measure wrapped lines for each representative activity so long titles never get truncated
+      const measureCanvas = document.createElement('canvas');
+      const mCtx = measureCanvas.getContext('2d');
+      mCtx.font = '400 23px "IBM Plex Sans Thai", sans-serif';
+
+      const wrappedActivities = [];
+      let totalLinesCount = 0;
+      if (showRepList && repActivities.length > 0) {
+        repActivities.forEach((act, idx) => {
+          const prefix = `${idx + 1}. `;
+          const prefixW = mCtx.measureText(prefix).width;
+          const fullText = `${act.name} (${act.level})`;
+          const lines = wrapTextLines(mCtx, fullText, maxTextW - prefixW);
+          wrappedActivities.push({ prefix, prefixW, lines });
+          totalLinesCount += lines.length;
+        });
+      }
+
+      const lineHeight = 36;
+      const itemGap = 16;
+      const listBoxH = wrappedActivities.length > 0
+        ? (90 + totalLinesCount * lineHeight + (wrappedActivities.length - 1) * itemGap)
+        : 0;
+      const listSectionH = listBoxH > 0 ? (listBoxH + 45) : 0;
       const H = Math.max(1220, baseH + listSectionH);
 
       const canvas = document.getElementById('posterCanvas');
@@ -1222,10 +1247,9 @@
       ctx.font = '600 26px "Prompt", sans-serif';
       ctx.fillText(`ระดับเข้าร่วม: ${m.part} รายการ   |   รวมส่งเข้าแข่งขันทั้งหมด: ${m.total} รายการ`, W / 2, sumY + 57);
 
-      // 6. Optional List of Representative Activities
-      if (showRepList && repActivities.length > 0) {
+      // 6. Optional List of Representative Activities (Multi-line wrapping, full text preserved)
+      if (wrappedActivities.length > 0) {
         const listY = 1075;
-        const listBoxH = 85 + repActivities.length * 54;
         ctx.fillStyle = '#FFFDFC';
         roundRect(ctx, 70, listY, W - 140, listBoxH, 20);
         ctx.fill();
@@ -1240,11 +1264,13 @@
 
         ctx.font = '400 23px "IBM Plex Sans Thai", sans-serif';
         ctx.fillStyle = '#1F1718';
-        repActivities.forEach((act, idx) => {
-          const itemY = listY + 98 + idx * 54;
-          let label = `${idx + 1}. ${act.name} (${act.level})`;
-          if (label.length > 56) label = label.substring(0, 55) + '...';
-          ctx.fillText(label, 105, itemY);
+        let currentY = listY + 96;
+        wrappedActivities.forEach((item, idx) => {
+          ctx.fillText(item.prefix, 105, currentY);
+          item.lines.forEach((lineText, lIdx) => {
+            ctx.fillText(lineText, 105 + item.prefixW, currentY + lIdx * lineHeight);
+          });
+          currentY += item.lines.length * lineHeight + itemGap;
         });
       }
 
