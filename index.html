@@ -1253,7 +1253,7 @@
       document.getElementById('peopleContainer').innerHTML = html;
     }
 
-    /* ================= Individual & Bulk Certificate Generator (HTML5 Canvas + Sarabun + Thai Digits) ================= */
+    /* ================= Individual & Bulk Certificate Generator (Cross-Platform PC & iPadOS Safari Safe) ================= */
     let sarabunFontLoaded = false;
 
     function toThaiDigits(str) {
@@ -1278,7 +1278,31 @@
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
       }
+      // หน่วงเวลา 150ms เพื่อให้ Safari บน iPadOS / iOS นำฟอนต์เข้า Canvas เสร็จสมบูรณ์
+      await new Promise(r => setTimeout(r, 150));
       sarabunFontLoaded = true;
+    }
+
+    function drawFittedCenteredText(ctx, text, centerX, y, maxWidth, startSize, weight, color, minSize = 24) {
+      ctx.save();
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+
+      let fontSize = startSize;
+      ctx.font = `${weight} ${fontSize}px "Sarabun", sans-serif`;
+
+      let measured = ctx.measureText(text).width;
+      while (measured > maxWidth && fontSize > minSize) {
+        fontSize -= 1;
+        ctx.font = `${weight} ${fontSize}px "Sarabun", sans-serif`;
+        measured = ctx.measureText(text).width;
+      }
+
+      ctx.fillStyle = color;
+      ctx.fillText(text, centerX, y);
+      ctx.restore();
+      return fontSize;
     }
 
     async function renderPersonCertToCanvas(canvas, person, bgImg) {
@@ -1289,15 +1313,20 @@
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
 
       // 1. Draw Background Template
       ctx.drawImage(bgImg, 0, 0, W, H);
 
-      // 2. Certificate Number (Top Right - Thai Numerals)
+      // 2. Certificate Number (Top Right - Thai Numerals - Safari Safe)
+      ctx.save();
+      ctx.direction = 'ltr';
       ctx.textAlign = 'right';
+      ctx.textBaseline = 'alphabetic';
       ctx.font = '600 28px "Sarabun", sans-serif';
       ctx.fillStyle = '#1F1718';
       ctx.fillText(toThaiDigits(`เลขที่ ${person.certNo}`), W - 260, 178);
+      ctx.restore();
 
       // 3. Recipient Full Name (Red-Brown Bold)
       drawFittedCenteredText(ctx, person.name, W / 2, 578, W - 460, 66, '700', '#8C1D18', 38);
@@ -1482,19 +1511,6 @@
       return baseActivity;
     }
 
-    function drawFittedCenteredText(ctx, text, centerX, y, maxWidth, startSize, weight, color, minSize = 24) {
-      let fontSize = startSize;
-      ctx.font = `${weight} ${fontSize}px "Sarabun", sans-serif`;
-      while (ctx.measureText(text).width > maxWidth && fontSize > minSize) {
-        fontSize -= 1;
-        ctx.font = `${weight} ${fontSize}px "Sarabun", sans-serif`;
-      }
-      ctx.fillStyle = color;
-      ctx.textAlign = 'center';
-      ctx.fillText(text, centerX, y);
-      return fontSize;
-    }
-
     async function openCertModal(filteredIdx) {
       const person = currentFilteredPeople[filteredIdx];
       if (!person) return;
@@ -1633,6 +1649,8 @@
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.direction = 'ltr';
 
       ctx.fillStyle = '#FAF7F5';
       ctx.fillRect(0, 0, W, H);
