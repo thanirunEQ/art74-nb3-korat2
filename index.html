@@ -41,6 +41,23 @@
     h1, h2, h3, .font-heading { font-family: 'Prompt', sans-serif; }
     .num { font-variant-numeric: tabular-nums; }
 
+    /* LINE In-App Browser Warning Banner */
+    .line-warning-bar {
+      display: none;
+      background: linear-gradient(90deg, #991B1B, #B91C1C);
+      color: #FFFFFF;
+      padding: 0.75rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      border-bottom: 2px solid var(--gold-400);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .line-warning-bar strong { color: var(--gold-300); }
+
     /* Hero Header */
     .hero {
       background: linear-gradient(135deg, var(--burgundy-950) 0%, var(--burgundy-900) 55%, var(--burgundy-800) 100%);
@@ -138,11 +155,11 @@
     .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
     .kpi-cert-status { font-size: 1.08rem; padding-top: 0.35rem; color: #047857 !important; }
 
-    /* Main Content & Navigation Tabs */
+    /* Main Content & Navigation Tabs (4 Tabs) */
     .main-wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 2.5rem; }
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 0.45rem;
       background: #EFE9E7;
       padding: 0.4rem;
@@ -151,17 +168,18 @@
     }
     .tab-btn {
       width: 100%;
-      padding: 0.72rem 1rem;
+      padding: 0.72rem 0.75rem;
       border: none;
       background: transparent;
       border-radius: 9px;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.2s;
       text-align: center;
+      line-height: 1.35;
     }
     .tab-btn:hover { color: var(--burgundy-900); }
     .tab-btn.active {
@@ -215,6 +233,8 @@
     }
     td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; vertical-align: middle; }
     tr:hover td { background: var(--burgundy-50); }
+    tr.row-changed td { background: #FFFBEB; }
+    tr.row-changed:hover td { background: #FEF3C7; }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
 
@@ -266,6 +286,27 @@
       box-shadow: 0 4px 10px rgba(74, 14, 28, 0.35);
     }
 
+    .btn-request-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, var(--burgundy-800), var(--burgundy-950));
+      color: var(--gold-300);
+      border: 1.5px solid var(--gold-400);
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(74, 14, 28, 0.24);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-request-change:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(74, 14, 28, 0.34);
+    }
+
     /* Badges */
     .badge {
       display: inline-flex;
@@ -283,6 +324,12 @@
     .badge-part { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }
     .badge-rep { background: linear-gradient(135deg, var(--burgundy-800), var(--burgundy-900)); color: var(--gold-300); border: 1px solid var(--gold-500); }
     .badge-ready { background: #ECFDF5; color: #065F46; border: 1px solid #6EE7B7; }
+    .badge-changed { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .badge-student { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-teacher { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .badge-pending { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+    .badge-approved { background: #ECFDF5; color: #065F46; border: 1px solid #6EE7B7; }
+    .badge-rejected { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
 
     /* Filter Bar */
     .filter-bar {
@@ -304,6 +351,43 @@
       color: var(--text-main);
     }
     .input-control:focus { outline: none; border-color: var(--burgundy-700); box-shadow: 0 0 0 3px rgba(136, 27, 49, 0.12); }
+
+    /* District Rep Export Bar */
+    .district-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.5rem;
+      background: #FFFBEB;
+      border-bottom: 1px solid #FDE68A;
+    }
+    .district-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #78350F;
+    }
+    .btn-csv-export {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #047857, #065F46);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 9px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
+      transition: transform 0.15s;
+    }
+    .btn-csv-export:hover { transform: translateY(-1px); }
 
     /* Activity Cards Grid */
     .activity-list { display: grid; gap: 0.9rem; padding: 1.25rem 1.5rem; }
@@ -455,6 +539,12 @@
       font-size: 0.86rem;
       color: #064E3B;
     }
+    .notice-box.amber {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      border-left-color: #D97706;
+      color: #78350F;
+    }
 
     /* Modals */
     .modal-backdrop {
@@ -484,6 +574,9 @@
     .modal-box.cert-modal-box {
       max-width: 780px;
     }
+    .modal-box.request-modal-box {
+      max-width: 720px;
+    }
     .modal-header {
       padding: 0.9rem 1.25rem;
       background: var(--burgundy-900);
@@ -508,6 +601,77 @@
       overflow-y: auto;
       background: #F3EFEA;
       text-align: center;
+    }
+    .request-modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      background: #FAF7F5;
+      text-align: left;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-label {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--burgundy-950);
+      margin-bottom: 0.35rem;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .member-select-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.6rem;
+      transition: border-color 0.15s;
+    }
+    .member-select-card.selected {
+      border-color: var(--gold-500);
+      background: #FFFDF7;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.12);
+    }
+    .member-check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .member-check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--burgundy-800);
+      cursor: pointer;
+    }
+    .member-edit-box {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-color);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0.55rem;
+    }
+    .rule-alert-box {
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 0.84rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .rule-alert-box.ok {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+    }
+    .rule-alert-box.warn {
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #92400E;
     }
     .poster-preview-img {
       width: 100%;
@@ -615,6 +779,11 @@
     }
 
     /* Mobile Responsive Refinements */
+    @media (max-width: 960px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
     @media (max-width: 768px) {
       .hero { padding: 1.5rem 1rem 2.35rem; }
       .kpi-grid {
@@ -648,6 +817,7 @@
       .col-school { min-width: 165px; }
 
       .filter-bar { grid-template-columns: 1fr; padding: 0.9rem 1rem; }
+      .form-grid-2, .member-edit-box { grid-template-columns: 1fr; }
       .activity-list, .person-grid { padding: 0.95rem 1rem; }
       .person-grid { grid-template-columns: 1fr; }
       .notice-box { margin: 0.85rem 1rem 0; font-size: 0.82rem; }
@@ -655,6 +825,11 @@
   </style>
 </head>
 <body>
+
+  <!-- LINE In-App Browser Warning -->
+  <div id="lineWarningBar" class="line-warning-bar">
+    ⚠️ <strong>คุณกำลังเปิดผ่านแอป LINE:</strong> หากกดดาวน์โหลดเกียรติบัตรหรือภาพไม่ได้ กรุณากดปุ่ม <strong>จุด 3 จุด (⋮) หรือปุ่มแชร์มุมขวาบน</strong> แล้วเลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น" (Safari / Chrome)</strong> ครับ
+  </div>
 
   <!-- Hero Section -->
   <header class="hero">
@@ -701,7 +876,8 @@
     <nav class="nav-tabs" role="tablist">
       <button class="tab-btn active" onclick="switchTab('medals', this)">🏅 สรุปเหรียญรางวัลรายโรงเรียน</button>
       <button class="tab-btn" onclick="switchTab('activities', this)">📋 ประกาศผลรายรายการ</button>
-      <button class="tab-btn" onclick="switchTab('people', this)">🎓 ค้นหาและดาวน์โหลดเกียรติบัตร</button>
+      <button class="tab-btn" onclick="switchTab('people', this)">🎓 ดาวน์โหลดเกียรติบัตร</button>
+      <button class="tab-btn" onclick="switchTab('district', this)">🚀 ตรวจสอบรายชื่อส่งระดับเขตฯ</button>
     </nav>
 
     <!-- Tab 1: Medal Tally -->
@@ -796,7 +972,115 @@
         </div>
       </div>
     </section>
+
+    <!-- Tab 4: District Representative Verification & Change Request -->
+    <section id="tab-district" class="tab-panel">
+      <div class="panel-card" style="margin-bottom: 1.5rem;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">ตรวจสอบรายชื่อตัวแทนศูนย์เครือข่ายฯ ส่งแข่งขันระดับเขตพื้นที่การศึกษา</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">รายชื่อนักเรียนและครูผู้ฝึกซ้อมที่เป็นตัวแทนศูนย์เครือข่ายฯ หนองบุญมาก 3 (อัปเดตข้อมูลล่าสุด)</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <span id="districtCountBadge" class="badge badge-rep">กำลังโหลด...</span>
+            <button type="button" class="btn-request-change" onclick="openChangeRequestModal()">
+              ✏️ แจ้งขอเปลี่ยนตัว / แก้ไขชื่อ
+            </button>
+          </div>
+        </div>
+        <div class="notice-box amber">
+          <strong>📌 คำชี้แจงสำหรับแต่ละโรงเรียน:</strong> กรุณาตรวจสอบความถูกต้องของคำนำหน้า ชื่อ-สกุล นักเรียนและครูผู้ฝึกซ้อมของโรงเรียนท่านที่จะส่งเข้าร่วมแข่งขันระดับเขตพื้นที่การศึกษา (สพป.นครราชสีมา เขต 2) หากต้องการเปลี่ยนตัวหรือแก้ไขตัวสะกด กรุณากดปุ่ม <strong>"✏️ แจ้งขอเปลี่ยนตัว / แก้ไขชื่อ"</strong> ด้านบน (รองรับการแจ้งเปลี่ยนหลายคนพร้อมกันในรายการเดียว)
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="distSearch" class="input-control" placeholder="🔎 ค้นหาชื่อ-สกุล, รายการแข่งขัน หรือหมายเหตุ..." oninput="renderDistrictReps()">
+          <select id="distSchoolFilter" class="input-control" onchange="renderDistrictReps()">
+            <option value="">ทุกโรงเรียนในศูนย์เครือข่ายฯ</option>
+          </select>
+          <select id="distRoleFilter" class="input-control" onchange="renderDistrictReps()">
+            <option value="">ทุกบทบาท (นักเรียน + ครู)</option>
+            <option value="นักเรียน">เฉพาะนักเรียน</option>
+            <option value="ครู">เฉพาะครูผู้ฝึกซ้อม</option>
+          </select>
+        </div>
+        <div class="district-toolbar">
+          <div class="district-summary-pills" id="districtSummaryText">
+            กำลังสรุปจำนวนตัวแทน...
+          </div>
+          <button type="button" class="btn-csv-export" onclick="exportDistrictCSV()">
+            📥 ส่งออกรายชื่อเป็นไฟล์ Excel (.CSV)
+          </button>
+        </div>
+        <div class="scroll-hint">← เลื่อนตารางซ้าย-ขวาเพื่อดูรายละเอียดและหมายเหตุ →</div>
+        <div id="districtContainer" class="table-responsive">
+          <div class="state-box"><div class="spinner"></div>กำลังโหลดรายชื่อตัวแทนส่งระดับเขตฯ...</div>
+        </div>
+      </div>
+
+      <!-- Request Status Tracking Card -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📋 ติดตามสถานะคำร้องขอเปลี่ยนตัว / แก้ไขข้อมูล</h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">แสดงรายการคำร้องที่แต่ละโรงเรียนส่งเข้ามา และสถานะการพิจารณาจากผู้ดูแลระบบศูนย์เครือข่ายฯ</p>
+          </div>
+          <span id="reqCountBadge" class="badge badge-part">0 คำร้อง</span>
+        </div>
+        <div class="scroll-hint">← เลื่อนตารางซ้าย-ขวาเพื่อดูรายละเอียดและสถานะอนุมัติ →</div>
+        <div id="requestsContainer" class="table-responsive">
+          <div class="state-box" style="padding:2rem;">กำลังตรวจสอบรายการคำร้อง...</div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Change Request Modal -->
+  <div id="changeRequestModal" class="modal-backdrop" onclick="if(event.target===this) closeChangeRequestModal()">
+    <div class="modal-box request-modal-box">
+      <div class="modal-header">
+        <span class="modal-title">✏️ แบบฟอร์มแจ้งขอเปลี่ยนตัว / แก้ไขชื่อตัวแทนส่งระดับเขตฯ</span>
+        <button class="modal-close" onclick="closeChangeRequestModal()">✕</button>
+      </div>
+      <div class="request-modal-body">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">1. เลือกโรงเรียนของท่าน *</label>
+            <select id="reqSchoolSelect" class="input-control" onchange="onReqSchoolChange()">
+              <option value="">-- กรุณาเลือกโรงเรียน --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">2. เลือกรายการแข่งขันที่เป็นตัวแทน *</label>
+            <select id="reqActivitySelect" class="input-control" onchange="onReqActivityChange()" disabled>
+              <option value="">-- เลือกโรงเรียนก่อน --</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="reqRuleAlertBox" class="rule-alert-box warn" style="display:none;"></div>
+
+        <div id="reqMembersSection" style="display:none;">
+          <label class="form-label">3. ติ๊กเลือกบุคคลที่ต้องการเปลี่ยนตัว หรือแก้ไขคำนำหน้า/ตัวสะกด (เลือกได้หลายคน) *</label>
+          <div id="reqMembersList"></div>
+        </div>
+
+        <div class="form-group" style="margin-top: 0.85rem;">
+          <label class="form-label">4. เหตุผลการขอเปลี่ยนตัว / แก้ไขข้อมูล *</label>
+          <input type="text" id="reqReasonInput" class="input-control" placeholder="เช่น นักเรียนติดภารกิจต่างจังหวัด / ป่วย / แก้ไขตัวสะกดชื่อ-สกุลเดิม">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0.25rem;">
+          <label class="form-label">5. ชื่อผู้แจ้งและเบอร์โทรศัพท์ติดต่อ *</label>
+          <input type="text" id="reqReporterInput" class="input-control" placeholder="เช่น ครูสมชาย ใจดี (โทร. 08X-XXX-XXXX)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeChangeRequestModal()">ยกเลิก</button>
+        <button type="button" id="btnSubmitRequest" class="btn-download-img" onclick="submitChangeRequest()">
+          📨 ส่งคำร้องขอเปลี่ยนตัว
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- School Summary Poster Preview Modal -->
   <div id="posterModal" class="modal-backdrop" onclick="if(event.target===this) closePosterModal()">
@@ -813,7 +1097,7 @@
       </div>
       <div class="modal-body">
         <img id="posterPreviewImg" class="poster-preview-img" alt="ตัวอย่างภาพสรุปผลเหรียญรางวัล" />
-        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem;">แตะค้างที่รูปภาพเพื่อบันทึกลงมือถือ หรือกดปุ่มดาวน์โหลดด้านล่าง</p>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem;">บนมือถือสามารถกดปุ่มดาวน์โหลดด้านล่างแล้วเลือก "บันทึกรูปภาพ" หรือแตะค้างที่รูปภาพเพื่อบันทึกได้เลย</p>
       </div>
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closePosterModal()">ปิด</button>
@@ -834,7 +1118,7 @@
           <div class="spinner"></div>กำลังจัดทำเกียรติบัตรความละเอียดสูง...
         </div>
         <img id="certPreviewImg" class="cert-preview-img" alt="ตัวอย่างเกียรติบัตร" />
-        <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.65rem;">สามารถเลือกบันทึกเป็นไฟล์รูปภาพ (.PNG) หรือไฟล์พร้อมพิมพ์ขนาด A4 (.PDF) ได้ด้านล่าง</p>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.65rem;">สามารถเลือกบันทึกเป็นไฟล์รูปภาพ (.PNG) หรือไฟล์พร้อมพิมพ์ขนาด A4 (.PDF) ได้ด้านล่าง (หรือแตะค้างที่รูปภาพบนมือถือ)</p>
       </div>
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closeCertModal()">ปิด</button>
@@ -855,17 +1139,39 @@
 
   <script>
     const SHEET_ID = '1B3o5k6oZ9cpGO5zmC79_0v4BFIZM9mfCrQsxI_2lQyc';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyNB6zyeN14-D6R02vNSMm2LoUwnkxw4n61x3MQwvOY9eVlkKVQ2tuEOXpAsuXXIOc/exec';
     const CERT_BG_FILENAME = 'cert-bg.jpg';
 
     let medalsData = [];
     let activitiesData = [];
     let peopleData = [];
+    let districtRepsData = [];
+    let requestsData = [];
     let currentFilteredPeople = [];
+    let currentFilteredDistrict = [];
     let currentPosterIndex = -1;
     let currentPosterDataUrl = '';
     let currentCertPerson = null;
     let currentCertDataUrl = '';
     let cachedBgImage = null;
+    let activeTeamMembers = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function checkLineBrowser() {
+      const ua = navigator.userAgent || '';
+      if (/Line\//i.test(ua)) {
+        const bar = document.getElementById('lineWarningBar');
+        if (bar) bar.style.display = 'block';
+      }
+    }
 
     function switchTab(tabName, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -892,7 +1198,7 @@
         window[callbackName] = function(response) {
           cleanup();
           if (!response || response.status === 'error') {
-            reject(new Error('ไม่สามารถอ่านชีต ' + sheetName + ' ได้ (กรุณาตรวจสอบการแชร์ไฟล์เป็นสาธารณะแบบอ่านได้)'));
+            reject(new Error('ไม่สามารถอ่านชีต ' + sheetName + ' ได้'));
             return;
           }
           resolve(response.table);
@@ -920,15 +1226,19 @@
     async function loadAllData() {
       document.getElementById('lastUpdated').textContent = 'กำลังอัปเดตข้อมูลล่าสุด...';
       try {
-        const [tMedals, tActivities, tCerts] = await Promise.all([
+        const [tMedals, tActivities, tCerts, tDistrict, tRequests] = await Promise.all([
           fetchSheetJSONP('5_สรุปเหรียญรางวัลรายโรงเรียน'),
           fetchSheetJSONP('4_สรุปผลการแข่งขันรายรายการ'),
-          fetchSheetJSONP('2_ฐานข้อมูลพิมพ์เกียรติบัตร')
+          fetchSheetJSONP('2_ฐานข้อมูลพิมพ์เกียรติบัตร'),
+          fetchSheetJSONP('6_รายชื่อตัวแทนส่งระดับเขต').catch(() => null),
+          fetchSheetJSONP('7_คำร้องขอเปลี่ยนตัว').catch(() => null)
         ]);
 
         parseMedals(tMedals);
         parseActivities(tActivities);
         parsePeople(tCerts);
+        parseDistrictReps(tDistrict);
+        parseRequests(tRequests);
 
         const now = new Date();
         document.getElementById('lastUpdated').textContent =
@@ -937,7 +1247,7 @@
         console.error(err);
         const errHtml = `<div class="state-box" style="color:#991B1B;">
           <strong>⚠️ ไม่สามารถดึงข้อมูลจาก Google Sheets ได้</strong><br>
-          <span style="font-size:0.85rem;">${err.message}<br>กรุณาตั้งค่าแชร์ไฟล์ Google Sheets เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link) -> ผู้มีสิทธิ์อ่าน (Viewer)"</b></span>
+          <span style="font-size:0.85rem;">${escapeHtml(err.message)}<br>กรุณาตั้งค่าแชร์ไฟล์ Google Sheets เป็น <b>"ทุกคนที่มีลิงก์ (Anyone with the link) -> ผู้มีสิทธิ์อ่าน (Viewer)"</b></span>
         </div>`;
         document.getElementById('medalsContainer').innerHTML = errHtml;
         document.getElementById('activitiesContainer').innerHTML = errHtml;
@@ -988,9 +1298,9 @@
       medalsData.forEach((m, i) => {
         const pct = Math.round((m.total / maxTotal) * 100);
         html += `<tr>
-          <td class="text-center num"><strong>${m.rank || (i + 1)}</strong></td>
+          <td class="text-center num"><strong>${escapeHtml(m.rank || (i + 1))}</strong></td>
           <td class="col-school">
-            <div class="school-name-text">${m.school}</div>
+            <div class="school-name-text">${escapeHtml(m.school)}</div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
           </td>
           <td class="text-center num"><span class="badge badge-rep">${m.reps} รายการ</span></td>
@@ -1036,18 +1346,18 @@
 
       const catSel = document.getElementById('actCategoryFilter');
       catSel.innerHTML = '<option value="">ทุกกลุ่มสาระ / กิจกรรม</option>';
-      [...cats].forEach(c => catSel.innerHTML += `<option value="${c}">${c}</option>`);
+      [...cats].forEach(c => catSel.innerHTML += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`);
 
       const lvlSel = document.getElementById('actLevelFilter');
       lvlSel.innerHTML = '<option value="">ทุกระดับชั้น</option>';
-      [...levels].forEach(l => lvlSel.innerHTML += `<option value="${l}">${l}</option>`);
+      [...levels].forEach(l => lvlSel.innerHTML += `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`);
 
       renderActivities();
     }
 
     function formatResultText(txt) {
       if (!txt || txt === '-') return '<span style="color:#9CA3AF;">- ไม่มีผู้ได้รับรางวัล -</span>';
-      return txt.replace(/เหรียญทองแดง|เหรียญทอง|เหรียญเงิน/g, (match) => {
+      return escapeHtml(txt).replace(/เหรียญทองแดง|เหรียญทอง|เหรียญเงิน/g, (match) => {
         if (match === 'เหรียญทองแดง') return '<span class="badge badge-bronze">🥉 เหรียญทองแดง</span>';
         if (match === 'เหรียญทอง') return '<span class="badge badge-gold">🥇 เหรียญทอง</span>';
         if (match === 'เหรียญเงิน') return '<span class="badge badge-silver">🥈 เหรียญเงิน</span>';
@@ -1081,11 +1391,11 @@
       filtered.forEach(a => {
         html += `<article class="activity-item">
           <div class="act-meta">
-            <span class="num" style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">#${a.no}</span>
-            <span class="act-cat">${a.category}</span>
-            <span class="act-level">${a.level}</span>
+            <span class="num" style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">#${escapeHtml(a.no)}</span>
+            <span class="act-cat">${escapeHtml(a.category)}</span>
+            <span class="act-level">${escapeHtml(a.level)}</span>
           </div>
-          <h3 class="act-title">${a.name}</h3>
+          <h3 class="act-title">${escapeHtml(a.name)}</h3>
           <div class="podium-grid">
             <div class="podium-box first">
               <div class="podium-rank"><span>🏆 ชนะเลิศ</span><span class="badge badge-rep" style="font-size:0.7rem; padding:0.1rem 0.45rem;">ตัวแทนศูนย์ฯ</span></div>
@@ -1171,17 +1481,500 @@
 
       const schSel = document.getElementById('personSchoolFilter');
       schSel.innerHTML = '<option value="">ทุกโรงเรียนในศูนย์เครือข่ายฯ</option>';
-      [...schools].sort().forEach(s => schSel.innerHTML += `<option value="${s}">${s}</option>`);
+      [...schools].sort().forEach(s => schSel.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`);
 
       renderPeople();
     }
 
+    /* ================= Tab 4: Parse & Render District Representatives (Sheet 6) ================= */
+    function parseDistrictReps(table) {
+      districtRepsData = [];
+      const schools = new Set();
+
+      if (!table || !table.rows) {
+        document.getElementById('districtContainer').innerHTML =
+          '<div class="state-box">ยังไม่มีข้อมูลในชีต 6_รายชื่อตัวแทนส่งระดับเขต</div>';
+        return;
+      }
+
+      table.rows.forEach((r) => {
+        const name = cellVal(r, 2);
+        const school = cellVal(r, 3);
+        const activity = cellVal(r, 5);
+        if (!name || name === 'ชื่อ-สกุล' || !activity) return;
+        if (school) schools.add(school);
+
+        districtRepsData.push({
+          refNo: cellVal(r, 0),
+          role: cellVal(r, 1),
+          name: name,
+          school: school,
+          category: cellVal(r, 4),
+          activity: activity,
+          level: cellVal(r, 6),
+          compType: cellVal(r, 7),
+          note: cellVal(r, 8)
+        });
+      });
+
+      const sortedSchools = [...schools].sort();
+      const schSel = document.getElementById('distSchoolFilter');
+      schSel.innerHTML = '<option value="">ทุกโรงเรียนในศูนย์เครือข่ายฯ</option>';
+      sortedSchools.forEach(s => schSel.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`);
+
+      const reqSchSel = document.getElementById('reqSchoolSelect');
+      reqSchSel.innerHTML = '<option value="">-- กรุณาเลือกโรงเรียน --</option>';
+      sortedSchools.forEach(s => reqSchSel.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`);
+
+      renderDistrictReps();
+    }
+
+    function renderDistrictReps() {
+      const q = document.getElementById('distSearch').value.trim().toLowerCase();
+      const sch = document.getElementById('distSchoolFilter').value;
+      const role = document.getElementById('distRoleFilter').value;
+
+      currentFilteredDistrict = districtRepsData.filter(d => {
+        if (sch && d.school !== sch) return false;
+        if (role && !d.role.includes(role)) return false;
+        if (q) {
+          const hay = `${d.name} ${d.school} ${d.activity} ${d.category} ${d.level} ${d.note} ${d.refNo}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const stuCount = currentFilteredDistrict.filter(d => d.role.includes('นักเรียน')).length;
+      const tchCount = currentFilteredDistrict.filter(d => d.role.includes('ครู')).length;
+      const changedCount = currentFilteredDistrict.filter(d => d.note && d.note.trim() !== '').length;
+
+      document.getElementById('districtCountBadge').textContent = `ทั้งหมด ${currentFilteredDistrict.length} รายชื่อ`;
+      document.getElementById('districtSummaryText').innerHTML =
+        `📊 ยอดแสดงผล: <strong>${currentFilteredDistrict.length}</strong> รายชื่อ ` +
+        `(นักเรียน <strong>${stuCount}</strong> คน • ครูผู้ฝึกซ้อม <strong>${tchCount}</strong> คน` +
+        `${changedCount > 0 ? ` • <span style="color:#B45309;">มีหมายเหตุ/เปลี่ยนตัว <strong>${changedCount}</strong> รายการ</span>` : ''})`;
+
+      if (currentFilteredDistrict.length === 0) {
+        document.getElementById('districtContainer').innerHTML =
+          '<div class="state-box">ไม่พบรายชื่อตัวแทนที่ตรงกับเงื่อนไขการค้นหา</div>';
+        return;
+      }
+
+      let html = `<table>
+        <thead>
+          <tr>
+            <th class="text-center" style="width:55px;">ที่</th>
+            <th class="col-school">โรงเรียน</th>
+            <th>รายการแข่งขัน / ระดับชั้น</th>
+            <th class="text-center">บทบาท</th>
+            <th>ชื่อ-สกุล (ตัวแทนส่งระดับเขตฯ)</th>
+            <th>หมายเหตุ / สถานะ</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+      currentFilteredDistrict.forEach((d, idx) => {
+        const hasNote = d.note && d.note.trim() !== '';
+        const isTeacher = d.role.includes('ครู');
+        html += `<tr class="${hasNote ? 'row-changed' : ''}">
+          <td class="text-center num">${idx + 1}</td>
+          <td class="col-school"><div class="school-name-text">${escapeHtml(d.school)}</div></td>
+          <td>
+            <div style="font-weight:600; color:var(--text-main);">${escapeHtml(d.activity)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${d.category ? escapeHtml(d.category) + ' • ' : ''}${escapeHtml(d.level)}${d.compType ? ' (' + escapeHtml(d.compType) + ')' : ''}</div>
+          </td>
+          <td class="text-center">
+            <span class="badge ${isTeacher ? 'badge-teacher' : 'badge-student'}">${escapeHtml(d.role)}</span>
+          </td>
+          <td>
+            <div style="font-family:'Prompt',sans-serif; font-weight:600; font-size:0.95rem; color:var(--burgundy-950);">${escapeHtml(d.name)}</div>
+          </td>
+          <td>
+            ${hasNote
+              ? `<span class="badge badge-changed">🔄 ${escapeHtml(d.note)}</span>`
+              : `<span style="font-size:0.8rem; color:#059669;">✓ ยืนยันตัวแทน</span>`}
+          </td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      document.getElementById('districtContainer').innerHTML = html;
+    }
+
+    async function exportDistrictCSV() {
+      if (!currentFilteredDistrict || currentFilteredDistrict.length === 0) {
+        alert('ไม่มีข้อมูลสำหรับส่งออก');
+        return;
+      }
+      const sch = document.getElementById('distSchoolFilter').value || 'ทุกโรงเรียน';
+      const headers = ['ลำดับ', 'เลขที่อ้างอิง', 'โรงเรียน', 'กลุ่มสาระ', 'รายการแข่งขัน', 'ระดับชั้น', 'ประเภท', 'บทบาท', 'ชื่อ-สกุล', 'หมายเหตุ'];
+      const rows = currentFilteredDistrict.map((d, i) => [
+        i + 1,
+        d.refNo,
+        d.school,
+        d.category,
+        d.activity,
+        d.level,
+        d.compType,
+        d.role,
+        d.name,
+        d.note || 'ยืนยันตัวแทน'
+      ]);
+
+      const csvLines = [headers, ...rows].map(row =>
+        row.map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',')
+      );
+      const bom = '\uFEFF';
+      const csvBlob = new Blob([bom + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      await saveBlobAsFile(csvBlob, `รายชื่อตัวแทนส่งเขต_${sch}_ศิลปหัตถกรรม74.csv`);
+    }
+
+    /* ================= Change Request Tracking (Sheet 7) ================= */
+    function parseRequests(table) {
+      requestsData = [];
+      if (!table || !table.rows) {
+        renderRequests();
+        return;
+      }
+
+      table.rows.forEach((r) => {
+        const reqId = cellVal(r, 0);
+        const school = cellVal(r, 2);
+        const activity = cellVal(r, 3);
+        if (!reqId || reqId === 'รหัสคำร้อง' || !school) return;
+
+        requestsData.push({
+          reqId: reqId,
+          timestamp: cellVal(r, 1),
+          school: school,
+          activity: activity,
+          level: cellVal(r, 4),
+          requestType: cellVal(r, 5),
+          changesSummary: cellVal(r, 6),
+          reason: cellVal(r, 7),
+          reporter: cellVal(r, 8),
+          ruleCheckResult: cellVal(r, 9),
+          approvalStatus: cellVal(r, 10) || 'รอตรวจสอบ',
+          adminNote: cellVal(r, 11)
+        });
+      });
+
+      requestsData.reverse();
+      renderRequests();
+    }
+
+    function renderRequests() {
+      const container = document.getElementById('requestsContainer');
+      const badge = document.getElementById('reqCountBadge');
+      badge.textContent = `${requestsData.length} คำร้อง`;
+
+      if (requestsData.length === 0) {
+        container.innerHTML = '<div class="state-box" style="padding:2rem;">ยังไม่มีคำร้องขอเปลี่ยนตัวในระบบ</div>';
+        return;
+      }
+
+      let html = `<table>
+        <thead>
+          <tr>
+            <th>รหัสคำร้อง / เวลา</th>
+            <th class="col-school">โรงเรียน</th>
+            <th>รายการแข่งขัน</th>
+            <th>รายละเอียดการเปลี่ยนตัว / แก้ไข</th>
+            <th>ผลตรวจเกณฑ์เบื้องต้น</th>
+            <th class="text-center">สถานะอนุมัติ</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+      requestsData.forEach((req) => {
+        let statusBadge = `<span class="badge badge-pending">⏳ ${escapeHtml(req.approvalStatus)}</span>`;
+        if (req.approvalStatus.includes('อนุมัติ') && !req.approvalStatus.includes('ไม่')) {
+          statusBadge = `<span class="badge badge-approved">✅ ${escapeHtml(req.approvalStatus)}</span>`;
+        } else if (req.approvalStatus.includes('ไม่อนุมัติ') || req.approvalStatus.includes('ปฏิเสธ')) {
+          statusBadge = `<span class="badge badge-rejected">❌ ${escapeHtml(req.approvalStatus)}</span>`;
+        }
+
+        const formattedChanges = escapeHtml(req.changesSummary).replace(/\n/g, '<br>');
+        html += `<tr>
+          <td>
+            <div style="font-family:monospace; font-weight:700; color:var(--burgundy-900);">${escapeHtml(req.reqId)}</div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(req.timestamp)}</div>
+          </td>
+          <td class="col-school"><div class="school-name-text">${escapeHtml(req.school)}</div></td>
+          <td>
+            <div style="font-weight:600;">${escapeHtml(req.activity)}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(req.level)}</div>
+          </td>
+          <td style="font-size:0.84rem; line-height:1.45;">
+            <div>${formattedChanges}</div>
+            ${req.reason ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.25rem;">เหตุผล: ${escapeHtml(req.reason)}</div>` : ''}
+          </td>
+          <td style="font-size:0.8rem;">${escapeHtml(req.ruleCheckResult)}</td>
+          <td class="text-center">
+            ${statusBadge}
+            ${req.adminNote ? `<div style="font-size:0.75rem; color:#92400E; margin-top:0.25rem;">${escapeHtml(req.adminNote)}</div>` : ''}
+          </td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    /* ================= Change Request Modal & Soft-Warning Rule Check ================= */
+    function openChangeRequestModal() {
+      const currentFilterSch = document.getElementById('distSchoolFilter').value;
+      const reqSchSel = document.getElementById('reqSchoolSelect');
+      if (currentFilterSch) {
+        reqSchSel.value = currentFilterSch;
+        onReqSchoolChange();
+      } else {
+        reqSchSel.value = '';
+        onReqSchoolChange();
+      }
+      document.getElementById('reqReasonInput').value = '';
+      document.getElementById('reqReporterInput').value = '';
+      document.getElementById('changeRequestModal').classList.add('open');
+    }
+
+    function closeChangeRequestModal() {
+      document.getElementById('changeRequestModal').classList.remove('open');
+    }
+
+    function onReqSchoolChange() {
+      const sch = document.getElementById('reqSchoolSelect').value;
+      const actSel = document.getElementById('reqActivitySelect');
+      document.getElementById('reqRuleAlertBox').style.display = 'none';
+      document.getElementById('reqMembersSection').style.display = 'none';
+      activeTeamMembers = [];
+
+      if (!sch) {
+        actSel.innerHTML = '<option value="">-- เลือกโรงเรียนก่อน --</option>';
+        actSel.disabled = true;
+        return;
+      }
+
+      const schoolRows = districtRepsData.filter(d => d.school === sch);
+      const uniqueActs = [];
+      const seenKeys = new Set();
+
+      schoolRows.forEach(d => {
+        const key = `${d.activity}|||${d.level}`;
+        if (!seenKeys.has(key)) {
+          seenKeys.add(key);
+          uniqueActs.push({ key, activity: d.activity, level: d.level, compType: d.compType });
+        }
+      });
+
+      actSel.innerHTML = '<option value="">-- เลือกรายการแข่งขัน --</option>';
+      uniqueActs.forEach(item => {
+        const label = `${item.activity} (${item.level})`;
+        actSel.innerHTML += `<option value="${escapeHtml(item.key)}">${escapeHtml(label)}</option>`;
+      });
+      actSel.disabled = false;
+    }
+
+    function onReqActivityChange() {
+      const sch = document.getElementById('reqSchoolSelect').value;
+      const actKey = document.getElementById('reqActivitySelect').value;
+      const listEl = document.getElementById('reqMembersList');
+      const secEl = document.getElementById('reqMembersSection');
+
+      if (!sch || !actKey) {
+        secEl.style.display = 'none';
+        document.getElementById('reqRuleAlertBox').style.display = 'none';
+        activeTeamMembers = [];
+        return;
+      }
+
+      const [actName, actLevel] = actKey.split('|||');
+      activeTeamMembers = districtRepsData.filter(d =>
+        d.school === sch && d.activity === actName && d.level === actLevel
+      );
+
+      let html = '';
+      activeTeamMembers.forEach((m, idx) => {
+        const isTeacher = m.role.includes('ครู');
+        html += `<div class="member-select-card" id="memCard_${idx}">
+          <label class="member-check-row">
+            <input type="checkbox" id="memChk_${idx}" onchange="toggleMemberEdit(${idx})">
+            <span class="badge ${isTeacher ? 'badge-teacher' : 'badge-student'}">${escapeHtml(m.role)}</span>
+            <strong>${escapeHtml(m.name)}</strong>
+          </label>
+          <div class="member-edit-box" id="memEditBox_${idx}" style="display:none;">
+            <select id="memType_${idx}" class="input-control" style="padding:0.45rem 0.6rem; font-size:0.84rem;" onchange="evaluateChangeRules()">
+              <option value="เปลี่ยนตัวคนใหม่">เปลี่ยนตัวคนใหม่</option>
+              <option value="แก้ไขคำนำหน้า/ตัวสะกด">แก้ไขคำนำหน้า/ตัวสะกด</option>
+            </select>
+            <input type="text" id="memNewName_${idx}" class="input-control" style="padding:0.45rem 0.75rem; font-size:0.86rem;" placeholder="พิมพ์คำนำหน้า ชื่อ-สกุล ใหม่ที่ถูกต้อง..." value="${escapeHtml(m.name)}">
+          </div>
+        </div>`;
+      });
+
+      listEl.innerHTML = html;
+      secEl.style.display = 'block';
+      evaluateChangeRules();
+    }
+
+    function toggleMemberEdit(idx) {
+      const chk = document.getElementById(`memChk_${idx}`).checked;
+      const box = document.getElementById(`memEditBox_${idx}`);
+      const card = document.getElementById(`memCard_${idx}`);
+      box.style.display = chk ? 'grid' : 'none';
+      if (chk) {
+        card.classList.add('selected');
+      } else {
+        card.classList.remove('selected');
+      }
+      evaluateChangeRules();
+    }
+
+    function evaluateChangeRules() {
+      const alertBox = document.getElementById('reqRuleAlertBox');
+      if (!activeTeamMembers || activeTeamMembers.length === 0) {
+        alertBox.style.display = 'none';
+        return { summaryText: 'ไม่มีข้อมูลทีม', isWarning: false };
+      }
+
+      const students = activeTeamMembers.filter(m => m.role.includes('นักเรียน'));
+      const totalStudents = students.length;
+
+      let stuSwapCount = 0;
+      let stuSpellCount = 0;
+      let tchChangeCount = 0;
+
+      activeTeamMembers.forEach((m, idx) => {
+        const chkEl = document.getElementById(`memChk_${idx}`);
+        if (chkEl && chkEl.checked) {
+          const mode = document.getElementById(`memType_${idx}`).value;
+          if (m.role.includes('นักเรียน')) {
+            if (mode === 'เปลี่ยนตัวคนใหม่') stuSwapCount++;
+            else stuSpellCount++;
+          } else {
+            tchChangeCount++;
+          }
+        }
+      });
+
+      const remainingOriginalStudents = Math.max(0, totalStudents - stuSwapCount);
+      let isWarning = false;
+      let msgLines = [];
+
+      if (totalStudents === 1) {
+        if (stuSwapCount > 0) {
+          isWarning = true;
+          msgLines.push('⚠️ <strong>แจ้งเตือนเกณฑ์ประเภทเดี่ยว (นักเรียน 1 คน):</strong> ตามระเบียบปกติประเภทเดี่ยวไม่สามารถเปลี่ยนตัวนักเรียนได้ (ยกเว้นแก้ไขคำนำหน้า/ตัวสะกดคนเดิม) ระบบอนุญาตให้ส่งคำร้องเพื่อให้ผู้ดูแลระบบพิจารณาได้');
+        } else {
+          msgLines.push(`ℹ️ <strong>ประเภทเดี่ยว (นักเรียน 1 คน):</strong> ยังไม่มีการเปลี่ยนตัวนักเรียน (แก้ไขตัวสะกด ${stuSpellCount} คน, ครู ${tchChangeCount} คน)`);
+        }
+      } else if (totalStudents > 1) {
+        if (stuSwapCount > 0 && remainingOriginalStudents < 1) {
+          isWarning = true;
+          msgLines.push(`⚠️ <strong>แจ้งเตือนเกณฑ์ประเภททีม (นักเรียน ${totalStudents} คน):</strong> ท่านขอเปลี่ยนตัวนักเรียนครบทั้ง ${stuSwapCount} คน (<strong>เหลือคนเดิม 0 คน</strong>) ซึ่งอาจขัดต่อเกณฑ์ที่ต้องเหลือผู้เข้าแข่งขันเดิมอย่างน้อย 1 คน ระบบอนุญาตให้ส่งคำร้องเพื่อให้ผู้ดูแลระบบพิจารณาได้`);
+        } else if (stuSwapCount > 0 && stuSwapCount > Math.floor(totalStudents / 2)) {
+          isWarning = true;
+          msgLines.push(`⚠️ <strong>แจ้งเตือนเกณฑ์ประเภททีม (นักเรียน ${totalStudents} คน):</strong> ขอเปลี่ยนตัวนักเรียน ${stuSwapCount} จาก ${totalStudents} คน (<strong>เหลือคนเดิม ${remainingOriginalStudents} คน</strong>) ซึ่งเปลี่ยนเกินกึ่งหนึ่งของทีม สามารถส่งคำร้องเพื่อให้ผู้ดูแลระบบพิจารณาได้`);
+        } else {
+          msgLines.push(`✅ <strong>สรุปทีมนักเรียน (${totalStudents} คน):</strong> ขอเปลี่ยนตัว ${stuSwapCount} คน • <strong>เหลือคนเดิม ${remainingOriginalStudents} คน</strong> (อยู่ในเกณฑ์เหลือคนเดิมอย่างน้อย 1 คน)`);
+        }
+      }
+
+      if (stuSpellCount > 0 || tchChangeCount > 0) {
+        msgLines.push(`• แก้ไขคำนำหน้า/ตัวสะกดนักเรียน: ${stuSpellCount} คน | เปลี่ยนตัว/แก้ไขชื่อครูผู้ฝึกซ้อม: ${tchChangeCount} คน`);
+      }
+
+      alertBox.className = 'rule-alert-box ' + (isWarning ? 'warn' : 'ok');
+      alertBox.innerHTML = msgLines.join('<br>');
+      alertBox.style.display = 'block';
+
+      const plainSummary = alertBox.textContent.trim();
+      return { summaryText: plainSummary, isWarning };
+    }
+
+    async function submitChangeRequest() {
+      const sch = document.getElementById('reqSchoolSelect').value;
+      const actKey = document.getElementById('reqActivitySelect').value;
+      const reason = document.getElementById('reqReasonInput').value.trim();
+      const reporter = document.getElementById('reqReporterInput').value.trim();
+
+      if (!sch || !actKey) {
+        alert('กรุณาเลือกโรงเรียนและรายการแข่งขันให้เรียบร้อยก่อนครับ');
+        return;
+      }
+
+      const selectedChanges = [];
+      const requestTypes = new Set();
+
+      for (let idx = 0; idx < activeTeamMembers.length; idx++) {
+        const chk = document.getElementById(`memChk_${idx}`);
+        if (chk && chk.checked) {
+          const m = activeTeamMembers[idx];
+          const mode = document.getElementById(`memType_${idx}`).value;
+          const newName = document.getElementById(`memNewName_${idx}`).value.trim();
+          if (!newName) {
+            alert(`กรุณากรอกชื่อ-สกุลใหม่ของ ${m.name} ให้ครบถ้วนครับ`);
+            return;
+          }
+          requestTypes.add(mode);
+          selectedChanges.push(`[${m.role} - ${mode}] ${m.name} ➔ ${newName}`);
+        }
+      }
+
+      if (selectedChanges.length === 0) {
+        alert('กรุณาติ๊กเลือกนักเรียนหรือครูผู้ฝึกซ้อมที่ต้องการเปลี่ยนตัว/แก้ไขชื่อ อย่างน้อย 1 คนครับ');
+        return;
+      }
+      if (!reason) {
+        alert('กรุณาระบุเหตุผลการขอเปลี่ยนตัวหรือแก้ไขข้อมูลครับ');
+        return;
+      }
+      if (!reporter) {
+        alert('กรุณาระบุชื่อผู้แจ้งและเบอร์โทรศัพท์ติดต่อครับ');
+        return;
+      }
+
+      const [actName, actLevel] = actKey.split('|||');
+      const ruleEval = evaluateChangeRules();
+      const btn = document.getElementById('btnSubmitRequest');
+      btn.disabled = true;
+      btn.textContent = '⏳ กำลังบันทึกคำร้อง...';
+
+      const payload = {
+        school: sch,
+        activity: actName,
+        level: actLevel,
+        requestType: [...requestTypes].join(' + '),
+        changesSummary: selectedChanges.join('\n'),
+        reason: reason,
+        reporter: reporter,
+        ruleCheckResult: ruleEval.summaryText
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        alert('✅ ส่งคำร้องขอเปลี่ยนตัวเรียบร้อยแล้ว!\nข้อมูลถูกบันทึกลงระบบและรอผู้ดูแลระบบศูนย์เครือข่ายฯ ตรวจสอบครับ');
+        closeChangeRequestModal();
+        setTimeout(() => loadAllData(), 1500);
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการส่งคำร้อง: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📨 ส่งคำร้องขอเปลี่ยนตัว';
+      }
+    }
+
     function medalBadge(medal) {
       if (!medal) return '';
-      if (medal.includes('ทองแดง')) return `<span class="badge badge-bronze">🥉 ${medal}</span>`;
-      if (medal.includes('ทอง')) return `<span class="badge badge-gold">🥇 ${medal}</span>`;
-      if (medal.includes('เงิน')) return `<span class="badge badge-silver">🥈 ${medal}</span>`;
-      return `<span class="badge badge-part">${medal}</span>`;
+      if (medal.includes('ทองแดง')) return `<span class="badge badge-bronze">🥉 ${escapeHtml(medal)}</span>`;
+      if (medal.includes('ทอง')) return `<span class="badge badge-gold">🥇 ${escapeHtml(medal)}</span>`;
+      if (medal.includes('เงิน')) return `<span class="badge badge-silver">🥈 ${escapeHtml(medal)}</span>`;
+      return `<span class="badge badge-part">${escapeHtml(medal)}</span>`;
     }
 
     function renderPeople() {
@@ -1203,9 +1996,9 @@
       const bulkInfo = document.getElementById('bulkSchoolInfo');
       if (sch) {
         const schoolAllCount = peopleData.filter(p => p.school === sch).length;
-        const roleLabel = role ? ` (กรองเฉพาะ: ${role})` : ' (นักเรียน + ครูผู้ฝึกซ้อมทั้งหมด)';
+        const roleLabel = role ? ` (กรองเฉพาะ: ${escapeHtml(role)})` : ' (นักเรียน + ครูผู้ฝึกซ้อมทั้งหมด)';
         bulkBar.style.display = 'flex';
-        bulkInfo.innerHTML = `🏫 <strong>${sch}</strong> — พร้อมดาวน์โหลด <strong>${currentFilteredPeople.length}</strong> ฉบับ${roleLabel} <span style="font-size:0.78rem; color:#92400E;">(รวมทั้งโรงเรียน ${schoolAllCount} ฉบับ)</span>`;
+        bulkInfo.innerHTML = `🏫 <strong>${escapeHtml(sch)}</strong> — พร้อมดาวน์โหลด <strong>${currentFilteredPeople.length}</strong> ฉบับ${roleLabel} <span style="font-size:0.78rem; color:#92400E;">(รวมทั้งโรงเรียน ${schoolAllCount} ฉบับ)</span>`;
       } else {
         bulkBar.style.display = 'none';
       }
@@ -1229,28 +2022,64 @@
           <div>
             <div class="person-top">
               <div>
-                <div class="person-name">${p.name}</div>
-                <div class="person-school">${p.school} • <strong>${p.role}</strong></div>
+                <div class="person-name">${escapeHtml(p.name)}</div>
+                <div class="person-school">${escapeHtml(p.school)} • <strong>${escapeHtml(p.role)}</strong></div>
               </div>
               ${isRep ? `<span class="badge badge-rep">⭐ ตัวแทนศูนย์ฯ</span>` : ''}
             </div>
             <div class="person-detail" style="margin-top:0.65rem;">
-              <div style="font-weight:600; color:var(--burgundy-900); margin-bottom:0.35rem;">${p.activity} (${p.level})</div>
+              <div style="font-weight:600; color:var(--burgundy-900); margin-bottom:0.35rem;">${escapeHtml(p.activity)} (${escapeHtml(p.level)})</div>
               <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
-                <span class="num" style="font-weight:600;">คะแนน: ${p.score || '-'}</span>
+                <span class="num" style="font-weight:600;">คะแนน: ${escapeHtml(p.score || '-')}</span>
                 ${medalBadge(p.medal)}
-                ${p.rank ? `<span class="badge badge-part">อันดับ: ${p.rank}</span>` : ''}
-                ${p.compType ? `<span style="font-size:0.76rem; color:var(--text-muted);">(${p.compType})</span>` : ''}
+                ${p.rank ? `<span class="badge badge-part">อันดับ: ${escapeHtml(p.rank)}</span>` : ''}
+                ${p.compType ? `<span style="font-size:0.76rem; color:var(--text-muted);">(${escapeHtml(p.compType)})</span>` : ''}
               </div>
             </div>
           </div>
           <div class="cert-footer">
-            <span class="cert-no">${p.certNo}</span>
+            <span class="cert-no">${escapeHtml(p.certNo)}</span>
             <button class="btn-cert" onclick="openCertModal(${idx})">🎓 ดาวน์โหลดเกียรติบัตร</button>
           </div>
         </div>`;
       });
       document.getElementById('peopleContainer').innerHTML = html;
+    }
+
+    /* ================= Mobile & Desktop File Save Helper (Web Share + Blob URL) ================= */
+    async function saveBlobAsFile(blob, filename) {
+      try {
+        const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+        if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: filename
+          });
+          return;
+        }
+
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          alert('หากเปิดผ่านแอป LINE กรุณากดปุ่มจุด 3 จุด (⋮) หรือปุ่มแชร์มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์เริ่มต้น" (Safari / Chrome) เพื่อบันทึกไฟล์ครับ');
+        }
+      }
+    }
+
+    async function saveDataUrlAsFile(dataUrl, filename) {
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      await saveBlobAsFile(blob, filename);
     }
 
     /* ================= Individual & Bulk Certificate Generator (Cross-Platform PC & iPadOS Safari Safe) ================= */
@@ -1278,7 +2107,6 @@
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
       }
-      // หน่วงเวลา 150ms เพื่อให้ Safari บน iPadOS / iOS นำฟอนต์เข้า Canvas เสร็จสมบูรณ์
       await new Promise(r => setTimeout(r, 150));
       sarabunFontLoaded = true;
     }
@@ -1337,7 +2165,7 @@
       // 4. School Name
       drawFittedCenteredText(ctx, toThaiDigits(person.school), W / 2, 650, W - 500, 44, '600', '#1F1718', 28);
 
-      // 5. Award Text (Gold-Brown, 1 or 2 lines - Thai Numerals) & 6. Activity Name (Balanced Vertical Spacing)
+      // 5. Award Text & 6. Activity Name
       const awardLines = buildAwardLines(person).map(line => toThaiDigits(line));
       const activityText = toThaiDigits(buildActivityLine(person));
       if (awardLines.length === 1) {
@@ -1413,7 +2241,8 @@
           }
 
           progLabel.textContent = 'กำลังบันทึกไฟล์ PDF รวมเล่ม...';
-          pdf.save(`เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.pdf`);
+          const pdfBlob = pdf.output('blob');
+          await saveBlobAsFile(pdfBlob, `เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.pdf`);
         } else {
           if (typeof JSZip === 'undefined') {
             throw new Error('ไม่สามารถโหลดไลบรารีสร้างไฟล์ ZIP ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต');
@@ -1439,13 +2268,7 @@
 
           progLabel.textContent = 'กำลังบีบอัดไฟล์ ZIP...';
           const zipBlob = await zip.generateAsync({ type: 'blob' });
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(zipBlob);
-          link.download = `เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.zip`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+          await saveBlobAsFile(zipBlob, `เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.zip`);
         }
 
         progLabel.textContent = `✅ ดาวน์โหลดเกียรติบัตร ${sch} ครบ ${list.length} ฉบับเรียบร้อยแล้ว`;
@@ -1535,7 +2358,7 @@
         document.getElementById('certLoadingState').style.display = 'none';
         previewEl.style.display = 'block';
       } catch (err) {
-        document.getElementById('certLoadingState').innerHTML = `<span style="color:#991B1B; font-weight:600;">⚠️ ${err.message}</span>`;
+        document.getElementById('certLoadingState').innerHTML = `<span style="color:#991B1B; font-weight:600;">⚠️ ${escapeHtml(err.message)}</span>`;
       }
     }
 
@@ -1543,18 +2366,13 @@
       document.getElementById('certModal').classList.remove('open');
     }
 
-    function downloadCertPNG() {
+    async function downloadCertPNG() {
       if (!currentCertDataUrl || !currentCertPerson) return;
       const safeNo = currentCertPerson.certNo.replace(/\//g, '-');
-      const link = document.createElement('a');
-      link.download = `${safeNo}_${currentCertPerson.name}.png`;
-      link.href = currentCertDataUrl;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      await saveDataUrlAsFile(currentCertDataUrl, `${safeNo}_${currentCertPerson.name}.png`);
     }
 
-    function downloadCertPDF() {
+    async function downloadCertPDF() {
       if (!currentCertDataUrl || !currentCertPerson) return;
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({
@@ -1564,7 +2382,8 @@
       });
       pdf.addImage(currentCertDataUrl, 'PNG', 0, 0, 297, 210);
       const safeNo = currentCertPerson.certNo.replace(/\//g, '-');
-      pdf.save(`${safeNo}_${currentCertPerson.name}.pdf`);
+      const pdfBlob = pdf.output('blob');
+      await saveBlobAsFile(pdfBlob, `${safeNo}_${currentCertPerson.name}.pdf`);
     }
 
     /* ================= School Summary Poster Generator ================= */
@@ -1799,18 +2618,14 @@
       document.getElementById('posterPreviewImg').src = currentPosterDataUrl;
     }
 
-    function downloadPosterPNG() {
+    async function downloadPosterPNG() {
       if (!currentPosterDataUrl || currentPosterIndex < 0) return;
       const m = medalsData[currentPosterIndex];
-      const link = document.createElement('a');
-      link.download = `สรุปเหรียญรางวัล_${m.school}_ศิลปหัตถกรรม74.png`;
-      link.href = currentPosterDataUrl;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      await saveDataUrlAsFile(currentPosterDataUrl, `สรุปเหรียญรางวัล_${m.school}_ศิลปหัตถกรรม74.png`);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      checkLineBrowser();
       ensureSarabunFontLoaded();
       loadAllData();
     });
