@@ -617,6 +617,12 @@
       color: var(--burgundy-950);
       margin-bottom: 0.35rem;
     }
+    .optional-tag {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1069,7 +1075,7 @@
         </div>
 
         <div class="form-group" style="margin-bottom: 0.25rem;">
-          <label class="form-label">5. ชื่อผู้แจ้งและเบอร์โทรศัพท์ติดต่อ *</label>
+          <label class="form-label">5. ชื่อผู้แจ้งและเบอร์โทรศัพท์ติดต่อ <span class="optional-tag">(ไม่บังคับกรอก)</span></label>
           <input type="text" id="reqReporterInput" class="input-control" placeholder="เช่น ครูสมชาย ใจดี (โทร. 08X-XXX-XXXX)">
         </div>
       </div>
@@ -1139,7 +1145,7 @@
 
   <script>
     const SHEET_ID = '1B3o5k6oZ9cpGO5zmC79_0v4BFIZM9mfCrQsxI_2lQyc';
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyNB6zyeN14-D6R02vNSMm2LoUwnkxw4n61x3MQwvOY9eVlkKVQ2tuEOXpAsuXXIOc/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXKyI2Vvr_bgb56AGJgumr-7s6w2OZfLHMZTD2O-FS6l3sNRKhL1otb9zST_m1vxs/exec';
     const CERT_BG_FILENAME = 'cert-bg.jpg';
 
     let medalsData = [];
@@ -1928,10 +1934,6 @@
         alert('กรุณาระบุเหตุผลการขอเปลี่ยนตัวหรือแก้ไขข้อมูลครับ');
         return;
       }
-      if (!reporter) {
-        alert('กรุณาระบุชื่อผู้แจ้งและเบอร์โทรศัพท์ติดต่อครับ');
-        return;
-      }
 
       const [actName, actLevel] = actKey.split('|||');
       const ruleEval = evaluateChangeRules();
@@ -1946,7 +1948,7 @@
         requestType: [...requestTypes].join(' + '),
         changesSummary: selectedChanges.join('\n'),
         reason: reason,
-        reporter: reporter,
+        reporter: reporter || '-',
         ruleCheckResult: ruleEval.summaryText
       };
 
@@ -2144,10 +2146,8 @@
       const ctx = canvas.getContext('2d');
       ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-      // 1. Draw Background Template
       ctx.drawImage(bgImg, 0, 0, W, H);
 
-      // 2. Certificate Number (Top Right - Thai Numerals - iPadOS Safe)
       ctx.save();
       ctx.direction = 'ltr';
       ctx.textAlign = 'left';
@@ -2159,13 +2159,9 @@
       ctx.fillText(certNoText, (W - 260) - certNoWidth, 178);
       ctx.restore();
 
-      // 3. Recipient Full Name (Red-Brown Bold)
       drawFittedCenteredText(ctx, person.name, W / 2, 578, W - 460, 66, '700', '#8C1D18', 38);
-
-      // 4. School Name
       drawFittedCenteredText(ctx, toThaiDigits(person.school), W / 2, 650, W - 500, 44, '600', '#1F1718', 28);
 
-      // 5. Award Text & 6. Activity Name
       const awardLines = buildAwardLines(person).map(line => toThaiDigits(line));
       const activityText = toThaiDigits(buildActivityLine(person));
       if (awardLines.length === 1) {
