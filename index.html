@@ -937,8 +937,14 @@
           </div>
           <span id="peopleCountBadge" class="badge badge-ready">พร้อมให้บริการ</span>
         </div>
-        <div class="notice-box">
-          <strong>🎓 ระบบออกเกียรติบัตรออนไลน์พร้อมใช้งานแล้ว:</strong> ท่านสามารถพิมพ์ค้นหาชื่อ-สกุล หรือเลือกโรงเรียนด้านล่าง แล้วกดปุ่ม <strong>"🎓 ดาวน์โหลดเกียรติบัตร"</strong> ในการ์ดของตนเอง เพื่อบันทึกเป็นไฟล์รูปภาพ (.PNG) หรือไฟล์พร้อมพิมพ์ (.PDF ขนาด A4) ได้ทันที
+        <div class="notice-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <div>
+            <strong>🎓 ระบบออกเกียรติบัตรออนไลน์พร้อมใช้งานแล้ว:</strong> ค้นหาชื่อ-สกุล เลือกโรงเรียน หรือเลือกบทบาทด้านล่าง แล้วกดดาวน์โหลดเกียรติบัตร (.PNG / .PDF) ได้ทันที
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" id="btnQuickAll" class="btn-cert" style="font-size:0.78rem; padding:0.38rem 0.75rem;" onclick="quickSelectRole('')">ทั้งหมด</button>
+            <button type="button" id="btnQuickJudges" class="btn-poster" style="font-size:0.78rem; padding:0.38rem 0.8rem;" onclick="quickSelectRole('กรรมการ')">⚖️ เฉพาะรายชื่อกรรมการตัดสิน (80 ท่าน)</button>
+          </div>
         </div>
         <div class="filter-bar">
           <input type="text" id="personSearch" class="input-control" placeholder="🔎 พิมพ์ชื่อ หรือ นามสกุล เพื่อค้นหา..." oninput="renderPeople()">
@@ -2008,6 +2014,12 @@
       return `<span class="badge badge-part">${escapeHtml(medal)}</span>`;
     }
 
+    function quickSelectRole(roleVal) {
+      const roleSel = document.getElementById('personRoleFilter');
+      roleSel.value = roleVal;
+      renderPeople();
+    }
+
     function renderPeople() {
       const q = document.getElementById('personSearch').value.trim().toLowerCase();
       const sch = document.getElementById('personSchoolFilter').value;
@@ -2025,11 +2037,20 @@
 
       const bulkBar = document.getElementById('bulkSchoolBar');
       const bulkInfo = document.getElementById('bulkSchoolInfo');
+      const btnPdf = document.getElementById('btnBulkSchoolPDF');
+      const btnZip = document.getElementById('btnBulkSchoolZIP');
       if (sch) {
         const schoolAllCount = peopleData.filter(p => p.school === sch).length;
         const roleLabel = role ? ` (กรองเฉพาะ: ${escapeHtml(role)})` : ' (นักเรียน + ครู + กรรมการทั้งหมด)';
         bulkBar.style.display = 'flex';
         bulkInfo.innerHTML = `🏫 <strong>${escapeHtml(sch)}</strong> — พร้อมดาวน์โหลด <strong>${currentFilteredPeople.length}</strong> ฉบับ${roleLabel} <span style="font-size:0.78rem; color:#92400E;">(รวมทั้งโรงเรียน ${schoolAllCount} ฉบับ)</span>`;
+        btnPdf.innerHTML = '📄 โหลดทั้งโรงเรียน (PDF รวมเล่ม)';
+        btnZip.innerHTML = '🗂️ โหลดทั้งโรงเรียน (ไฟล์ภาพ ZIP)';
+      } else if (role === 'กรรมการ') {
+        bulkBar.style.display = 'flex';
+        bulkInfo.innerHTML = `⚖️ <strong>คณะกรรมการตัดสินทุกโรงเรียน</strong> — พบรายชื่อทั้งหมด <strong>${currentFilteredPeople.length}</strong> ฉบับ`;
+        btnPdf.innerHTML = '📄 โหลดกรรมการทั้งหมด (PDF รวมเล่ม)';
+        btnZip.innerHTML = '🗂️ โหลดกรรมการทั้งหมด (ไฟล์ภาพ ZIP)';
       } else {
         bulkBar.style.display = 'none';
       }
@@ -2208,13 +2229,13 @@
     async function downloadSchoolBulk(format) {
       const sch = document.getElementById('personSchoolFilter').value;
       const role = document.getElementById('personRoleFilter').value;
-      if (!sch) {
-        alert('กรุณาเลือกโรงเรียนจากช่อง "ทุกโรงเรียนในศูนย์เครือข่ายฯ" ก่อนครับ');
+      if (!sch && role !== 'กรรมการ') {
+        alert('กรุณาเลือกโรงเรียน หรือเลือกเฉพาะกรรมการตัดสินก่อนครับ');
         return;
       }
 
       const list = peopleData.filter(p => {
-        if (p.school !== sch) return false;
+        if (sch && p.school !== sch) return false;
         if (role && !p.role.includes(role)) return false;
         return true;
       });
@@ -2241,7 +2262,8 @@
         await ensureSarabunFontLoaded();
         const bgImg = await loadCertBgImage();
         const canvas = document.getElementById('certCanvas');
-        const roleSuffix = role ? `_${role}` : '';
+        const targetName = sch || 'คณะกรรมการตัดสินทั้งหมด';
+        const roleSuffix = (sch && role) ? `_${role}` : '';
 
         if (format === 'pdf') {
           const { jsPDF } = window.jspdf;
@@ -2269,13 +2291,13 @@
 
           progLabel.textContent = 'กำลังบันทึกไฟล์ PDF รวมเล่ม...';
           const pdfBlob = pdf.output('blob');
-          await saveBlobAsFile(pdfBlob, `เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.pdf`);
+          await saveBlobAsFile(pdfBlob, `เกียรติบัตร_${targetName}${roleSuffix}_${list.length}ฉบับ.pdf`);
         } else {
           if (typeof JSZip === 'undefined') {
             throw new Error('ไม่สามารถโหลดไลบรารีสร้างไฟล์ ZIP ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต');
           }
           const zip = new JSZip();
-          const folder = zip.folder(`เกียรติบัตร_${sch}${roleSuffix}`);
+          const folder = zip.folder(`เกียรติบัตร_${targetName}${roleSuffix}`);
 
           for (let i = 0; i < list.length; i++) {
             const p = list[i];
@@ -2295,10 +2317,10 @@
 
           progLabel.textContent = 'กำลังบีบอัดไฟล์ ZIP...';
           const zipBlob = await zip.generateAsync({ type: 'blob' });
-          await saveBlobAsFile(zipBlob, `เกียรติบัตร_${sch}${roleSuffix}_${list.length}ฉบับ.zip`);
+          await saveBlobAsFile(zipBlob, `เกียรติบัตร_${targetName}${roleSuffix}_${list.length}ฉบับ.zip`);
         }
 
-        progLabel.textContent = `✅ ดาวน์โหลดเกียรติบัตร ${sch} ครบ ${list.length} ฉบับเรียบร้อยแล้ว`;
+        progLabel.textContent = `✅ ดาวน์โหลดเกียรติบัตร ${targetName} ครบ ${list.length} ฉบับเรียบร้อยแล้ว`;
       } catch (err) {
         alert('เกิดข้อผิดพลาด: ' + err.message);
       } finally {
